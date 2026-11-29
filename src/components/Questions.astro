@@ -17,7 +17,10 @@ const { items } = Astro.props;
   {
     items.map(({ question, answer, link }) => {
       const at = link ? answer.indexOf(link.text) : -1;
-      if (link && (at < 0 || answer.lastIndexOf(link.text) !== at)) {
+      if (
+        link &&
+        (!link.text || at < 0 || answer.lastIndexOf(link.text) !== at)
+      ) {
         throw new Error(
           `"${link.text}" must occur once in the answer to "${question}"`
         );
