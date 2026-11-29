@@ -17,8 +17,10 @@ const { items } = Astro.props;
   {
     items.map(({ question, answer, link }) => {
       const at = link ? answer.indexOf(link.text) : -1;
-      if (link && at < 0) {
-        throw new Error(`"${link.text}" isn't in the answer to "${question}"`);
+      if (link && (at < 0 || answer.lastIndexOf(link.text) !== at)) {
+        throw new Error(
+          `"${link.text}" must occur once in the answer to "${question}"`
+        );
       }
       // An array, so no template whitespace lands round the link – see "The
       // line of ink" in docs/patterns/small-details.md
