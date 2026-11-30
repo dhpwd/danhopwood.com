@@ -68,6 +68,42 @@ const chapterStart = (label: string) =>
 const questions = [
   {
     question:
+      "I already use Remote Control from my phone. Isn't that the same?",
+    answer:
+      "It's still Remote Control, just not the way most people use it. Usually your phone opens a session that runs on your laptop, so the laptop has to stay on with Claude Code running. On your server, Remote Control runs all the time for each repo and vault, and your laptop and phone both open the same sessions there in the Claude app. The laptop becomes a way in like the phone, so you can shut or lock either one.",
+  },
+  {
+    question: "Don't Claude's cloud sessions already do this?",
+    answer:
+      "For some work they do: a cloud session can hold several GitHub repos and the connectors you've added in claude.ai. It doesn't have what's set up only on your own machine though (skills and agents kept outside your repos, connectors added with their own keys), and it gets shut down when it's been idle for a while, which ends any background work or scheduled jobs it was running. The server, on the other hand, is one machine that stays on and holds your whole setup.",
+  },
+  {
+    question: "Why not a Mac mini, or an app that keeps my laptop awake?",
+    answer:
+      "A keep-awake app works while the laptop sits on your desk. Once it goes in a bag there's no wifi and the agents stop. A Mac mini at home does the same job as the server, but you'd need to buy one and then set up the remote access yourself.",
+  },
+  {
+    question:
+      "Is this allowed by Anthropic, or could it get my account banned?",
+    answer:
+      "Yes, Anthropic's Claude Code docs say you can sign in with your own Claude subscription (including where Claude Code runs on a hosted server), and their terms don't treat a server differently from a laptop. What they do ban is sharing your login and running other people's work through your account. Here you sign in yourself through Anthropic's own login (so I never see your password or tokens), and Claude Code is installed exactly as Anthropic publishes it. It's one server on your own Claude seat, and no one else's work runs through it.",
+    link: {
+      text: "Anthropic's Claude Code docs",
+      href: "https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use",
+    },
+  },
+  {
+    question: "Will it cost me more with Claude?",
+    answer:
+      "No, the server runs on the Claude subscription you already have, with the same limits. Work on the server counts towards them the same way work on your laptop does.",
+  },
+  {
+    question: "Can you get into my server afterwards?",
+    answer:
+      "No. I remove my key at the end of the handover and have no way in after that. You keep the admin login through your host's console, and if something needs fixing in the 14 days we do it on a call while you share your screen.",
+  },
+  {
+    question:
       "Do I have to use a terminal at any point, even during the setup?",
     answer:
       "No. On the handover call you share your screen and (if you're happy to) hand me control of your keyboard for the steps that run on your laptop. You sign in to your own accounts yourself, and after the call everything happens in the Claude app.",
@@ -78,19 +114,8 @@ const questions = [
       "Yes, and it's fine to have both. Each vault lives on the server, and Obsidian Sync keeps it in step with Obsidian on your laptop and phone, both ways. A note an agent writes shows up in Obsidian and your own edits reach the server, with no commit or push. You need your own Obsidian Sync plan for that.",
   },
   {
-    question: "Can you get into my server afterwards?",
-    answer:
-      "No. I remove my key at the end of the handover and have no way in after that. You keep the admin login through your host's console, and if something needs fixing in the 14 days we do it on a call while you share your screen.",
-  },
-  {
-    question: "Will it cost me more with Claude?",
-    answer:
-      "No, the server runs on the Claude subscription you already have, with the same limits. Work on the server counts towards them the same way work on your laptop does.",
-  },
-  {
-    question: "What happens after the 14 days?",
-    answer:
-      "The server keeps running. It's in your account, security updates install themselves and nothing on it depends on me. If something breaks later, fixing it is separate work, so ask me.",
+    question: "Does it run Codex or other agents?",
+    answer: "It can do but this setup is Claude Code only, for now.",
   },
   {
     question: "Can my team have it?",
@@ -98,24 +123,9 @@ const questions = [
       "Yes. It's one setup per person, so each of you gets your own server on your own Claude seat. The company can own the hosting account and pay for every server, which lets it keep or close one when someone leaves.",
   },
   {
-    question:
-      "I already use Remote Control from my phone. Isn't that the same?",
+    question: "What happens after the 14 days?",
     answer:
-      "It's still Remote Control, just not the way most people use it. Usually your phone opens a session that runs on your laptop, so the laptop has to stay on with Claude Code running. On your server, Remote Control runs all the time for each repo and vault, and your laptop and phone both open the same sessions there in the Claude app. The laptop becomes a way in like the phone, so you can shut or lock either one.",
-  },
-  {
-    question: "Why not a Mac mini, or an app that keeps my laptop awake?",
-    answer:
-      "A keep-awake app works while the laptop sits on your desk. Once it goes in a bag there's no wifi and the agents stop. A Mac mini at home does the same job as the server, but you'd need to buy one and then set up the remote access yourself.",
-  },
-  {
-    question: "Don't Claude's cloud sessions already do this?",
-    answer:
-      "For some work they do: a cloud session can hold several GitHub repos and the connectors you've added in claude.ai. It doesn't have what's set up only on your own machine though (skills and agents kept outside your repos, connectors added with their own keys), and it gets shut down when it's been idle for a while, which ends any background work or scheduled jobs it was running. The server, on the other hand, is one machine that stays on and holds your whole setup.",
-  },
-  {
-    question: "Does it run Codex or other agents?",
-    answer: "It can do but this setup is Claude Code only, for now.",
+      "The server keeps running. It's in your account, security updates install themselves and nothing on it depends on me. If something breaks later, fixing it is separate work, so ask me.",
   },
   {
     question: "I don't use Claude Code yet. Is this for me?",
