@@ -22,7 +22,7 @@ const { id, title, items } = Astro.props;
 {
   items.length > 0 && (
     <Section id={id} title={title} titleHidden>
-      <div class="flex flex-col gap-9">
+      <div class="flex flex-col gap-9 pt-3 sm:pt-4">
         {items.map(({ quote, name, role, photo }) => (
           <figure class="flex max-w-measure flex-col gap-4 wrap-break-word">
             <blockquote class="border-s-4 border-accent/80 ps-5 text-[1.1875rem] leading-[1.55]">
