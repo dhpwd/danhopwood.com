@@ -10,6 +10,7 @@ import Detail from "@/components/Detail.astro";
 import MarkedList from "@/components/MarkedList.astro";
 import Questions from "@/components/Questions.astro";
 import StatusChip from "@/components/StatusChip.astro";
+import Testimonials from "@/components/Testimonials.astro";
 import Field from "@/components/Field.astro";
 import Button from "@/components/Button.astro";
 import ServerSessions from "@/components/diagrams/ServerSessions.astro";
@@ -19,6 +20,7 @@ import WalkthroughLink from "@/components/WalkthroughLink.astro";
 import { Image } from "astro:assets";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
+import { TESTIMONIALS } from "@/data/cloud-box-testimonials";
 import walkthroughPoster from "@/assets/images/cloud-box/walkthrough-poster.jpg";
 import pickerToday from "@/assets/images/cloud-box/picker-today.png";
 import pickerAfter from "@/assets/images/cloud-box/picker-after.png";
@@ -368,6 +370,12 @@ const questions = [
           </li>
         </MarkedList>
       </Section>
+
+      <Testimonials
+        id="customers"
+        title="Customer feedback"
+        items={TESTIMONIALS}
+      />
 
       <Section id="price" title="Price">
         <p>
