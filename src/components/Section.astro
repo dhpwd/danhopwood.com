@@ -7,9 +7,11 @@ type Props = {
   id: string;
   title: string;
   framed?: boolean;
+  // The heading is kept for screen readers and hidden from sight
+  titleHidden?: boolean;
 };
 
-const { id, title, framed = false } = Astro.props;
+const { id, title, framed = false, titleHidden = false } = Astro.props;
 ---
 
 <section
@@ -22,6 +24,6 @@ const { id, title, framed = false } = Astro.props;
       : "gap-5 border-t border-border pt-8",
   ]}
 >
-  <h2 id={`${id}-h`} class="title-item">{title}</h2>
+  <h2 id={`${id}-h`} class={titleHidden ? "sr-only" : "title-item"}>{title}</h2>
   <slot />
 </section>

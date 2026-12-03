@@ -67,6 +67,17 @@ Rejected:
 - The `Detail` part, whose label is uppercase mono and unreadable at a question's length
 - A `FAQPage` node in the JSON-LD graph, which nobody has asked for
 
+## A customer's words are a pull quote
+
+On `/cloud-box-setup` each customer's words sit behind the accent rule the site's posts give a quotation, without the opacity a post's blockquote adds, at the size of the page's opening paragraph, with the person's name and role under them and a photo beside the name where there is one. The quotes stand directly before "Price". The section has no visible heading: its title is kept for screen readers and the Markdown twin. With no rows in `src/data/cloud-box-testimonials.ts` the part renders nothing, so no rule or gap shows. `Testimonials.astro` builds it.
+
+Rejected:
+
+- Ledger rows, with the person in the label column and the quote beside it. The 8.5rem column cramps a name and role, and one row under a heading reads as a table with a single row
+- Bordered cards, a second boxed block competing with the closing form's frame, whose columns come out uneven when quotes differ in length
+- A visible heading over a single quote
+- A `Review` node in the JSON-LD graph, which nobody has asked for
+
 ## Titles are Geist at 600
 
 Page, post and card titles and in-post headings are Geist at 600 on the shared scale. Geist Mono stays on the site name, labels, the eyebrow, dates and metadata.
