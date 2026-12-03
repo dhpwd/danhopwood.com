@@ -13,6 +13,10 @@ type Props = {
 };
 
 const { id, title, items } = Astro.props;
+
+// The photo's size is `!`: Astro's image styles sit outside Tailwind's layers
+// and set `height: auto`, which beats `size-12` and leaves a photo its own
+// proportions where the resize couldn't crop it square
 ---
 
 {
@@ -20,7 +24,7 @@ const { id, title, items } = Astro.props;
     <Section id={id} title={title} titleHidden>
       <div class="flex flex-col gap-9">
         {items.map(({ quote, name, role, photo }) => (
-          <figure class="flex max-w-measure flex-col gap-4">
+          <figure class="flex max-w-measure flex-col gap-4 wrap-break-word">
             <blockquote class="border-s-4 border-accent/80 ps-5 text-[1.1875rem] leading-[1.55]">
               <p>{`“${quote}”`}</p>
             </blockquote>
@@ -32,7 +36,7 @@ const { id, title, items } = Astro.props;
                   aria-hidden="true"
                   width={96}
                   height={96}
-                  class="size-12 flex-none rounded-xl ring-1 ring-border"
+                  class="size-12! flex-none rounded-xl ring-1 ring-border"
                 />
               )}
               <div class="flex min-w-0 flex-col gap-0.5">

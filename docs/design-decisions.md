@@ -69,7 +69,7 @@ Rejected:
 
 ## A customer's words are a pull quote
 
-On `/cloud-box-setup` each customer's words sit behind the accent rule the site's posts give a quotation, at the size of the page's opening paragraph, with the person's name and role under them and a photo beside the name where there is one. The quotes stand directly before "Price". The section has no visible heading: its title is kept for screen readers and the Markdown twin. With no rows in `src/data/cloud-box-testimonials.ts` the part renders nothing, so no rule or gap shows. `Testimonials.astro` builds it.
+On `/cloud-box-setup` each customer's words sit behind the accent rule the site's posts give a quotation, without the opacity a post's blockquote adds, at the size of the page's opening paragraph, with the person's name and role under them and a photo beside the name where there is one. The quotes stand directly before "Price". The section has no visible heading: its title is kept for screen readers and the Markdown twin. With no rows in `src/data/cloud-box-testimonials.ts` the part renders nothing, so no rule or gap shows. `Testimonials.astro` builds it.
 
 Rejected:
 
