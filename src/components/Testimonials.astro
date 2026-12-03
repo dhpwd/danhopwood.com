@@ -14,9 +14,9 @@ type Props = {
 
 const { id, title, items } = Astro.props;
 
-// The photo's size is `!`: Astro's image styles sit outside Tailwind's layers
-// and set `height: auto`, which beats `size-12` and leaves a photo its own
-// proportions where the resize couldn't crop it square
+// The photo's size is important because Astro's image styles, outside
+// Tailwind's layers, set an automatic height. A photo too small for Astro to
+// crop square would otherwise keep its own proportions
 ---
 
 {
