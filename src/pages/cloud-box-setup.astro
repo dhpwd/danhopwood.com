@@ -106,12 +106,12 @@ const questions = [
     question:
       "Do I have to use a terminal at any point, even during the setup?",
     answer:
-      "No. On the handover call you share your screen and (if you're happy to) hand me control of your keyboard for the steps that run on your laptop. You sign in to your own accounts yourself, and after the call everything happens in the Claude app.",
+      "On the handover call you'll paste in a few commands I send you. Other than that, no.",
   },
   {
     question: "My work's in Obsidian, not GitHub. Will this work for me?",
     answer:
-      "Yes, and it's fine to have both. Each vault lives on the server, and Obsidian Sync keeps it in step with Obsidian on your laptop and phone, both ways. A note an agent writes shows up in Obsidian and your own edits reach the server, with no commit or push. You need your own Obsidian Sync plan for that.",
+      "Yes and it's fine to have both. Each vault lives on the server and Obsidian Sync keeps them in sync with your laptop and phone automatically.",
   },
   {
     question: "Does it run Codex or other agents?",
@@ -325,17 +325,20 @@ const questions = [
             subscription
           </li>
           <li>Your GitHub repos on it with their dependencies installed</li>
-          <li>Any Obsidian vaults you have too, kept in sync across devices</li>
-          <li>Your skills, agents and settings copied from your laptop</li>
-          <li>Your connectors working there too</li>
           <li>
-            No service on the server can be reached from the public internet,
-            the agents can't give themselves admin rights and security updates
-            install themselves
+            Any Obsidian vaults you have, kept in sync with your laptop and
+            phone
+          </li>
+          <li>Your skills, agents and settings copied from your laptop</li>
+          <li>Your connectors (MCPs) working on the server</li>
+          <li>Only your own devices can connect to the server</li>
+          <li>
+            Security updates install themselves and your agents run without
+            admin rights
           </li>
           <li>
-            A 45-minute handover call where I copy your setup across and we test
-            it together
+            A 45-minute handover call where we copy your setup across and test
+            it
           </li>
           <li>14 days of fixes after the call</li>
         </MarkedList>
@@ -437,9 +440,9 @@ const questions = [
           </Detail>
           <Detail label="Running costs">
             <p>
-              You pay for the server (about €31 a month on a one-month contract)
-              and for your Claude plan, both direct. With Obsidian, you also pay
-              Obsidian for an Obsidian Sync plan.
+              You pay for the server (directly to the provider, about €31 a
+              month) and for your Claude subscription. With Obsidian, you also
+              need an Obsidian Sync plan.
             </p>
           </Detail>
         </div>
