@@ -31,22 +31,17 @@ const heading = "Claude Code that keeps working when your laptop is shut";
 const opening =
   "I'll set up an always-on server that runs Claude Code with your projects, skills and connectors, so your agents keep going with your laptop in your bag. You keep working in the Claude app as you do now, with your whole setup on your phone too.";
 
-// The one price a new visitor pays, before VAT
-const price = "£950";
+// In whole pounds before VAT: the one price a new visitor pays, what an
+// introduced buyer pays, and what the introducer gets
+const amounts = { regular: 950, introduced: 850, reward: 50 };
 
-// What an introduced buyer pays, and what the introducer gets
-const referral = { price: "£850", reward: "£50" };
-
-// A price is "£" and whole pounds, with or without thousands separators.
-// Anything else fails the build, since the saving in the referral copy is
-// computed from it and a misread price would print there
-const pounds = (amount: string) => {
-  if (!/^£(\d{1,3}(,\d{3})+|\d+)$/.test(amount)) {
-    throw new Error(`No amount in price "${amount}"`);
-  }
-  return Number(amount.replace(/[£,]/g, ""));
+const gbp = (pounds: number) => `£${pounds.toLocaleString("en-GB")}`;
+const price = gbp(amounts.regular);
+const referral = {
+  price: gbp(amounts.introduced),
+  reward: gbp(amounts.reward),
 };
-const saving = `£${pounds(price) - pounds(referral.price)}`;
+const saving = gbp(amounts.regular - amounts.introduced);
 
 // The walkthrough's file on Vercel Blob. Its name carries the file's content
 // hash, so a new encode is a new URL – see "Vercel Blob" in
@@ -146,28 +141,22 @@ const questions = [
     >
       <PageIntro eyebrow="Done-for-you setup" title={heading}>
         {opening}
-        <Fragment slot="note">
-          <IntroducedNote>
-            <div class="max-w-measure">
-              <Panel strong labelAs="p">
-                <Fragment slot="label">Your introduction</Fragment>
-                <p>
-                  <span data-introducer-name></span> sent you, so you get {
-                    saving
-                  } off your first setup ({referral.price} + VAT instead of {
-                    price
-                  }). If you go ahead, they'll get {referral.reward} from me as a
-                  thank you.
-                </p>
-                <p>
-                  <a href="#price-h" class="interactive link-underline"
-                    >See your price</a
-                  >
-                </p>
-              </Panel>
-            </div>
-          </IntroducedNote>
-        </Fragment>
+        <IntroducedNote slot="note">
+          <div class="max-w-measure">
+            <Panel strong labelAs="p" label="Your introduction">
+              <p>
+                <span data-introducer-name></span> sent you, so you get {saving} off
+                your first setup ({referral.price} + VAT instead of {price}). If
+                you go ahead, they'll get {referral.reward} from me as a thank you.
+              </p>
+              <p>
+                <a href="#price-h" class="interactive link-underline"
+                  >See your price</a
+                >
+              </p>
+            </Panel>
+          </div>
+        </IntroducedNote>
       </PageIntro>
 
       <Walkthrough
@@ -656,31 +645,27 @@ const questions = [
     applyIntroducer(form);
   }
 
-  // The `ref` the visitor arrived with, kept in memory until the next full
-  // page load and never in browser storage – see "Browser storage can throw"
-  // in docs/patterns/client-scripts.md
+  // The `ref` the visitor arrived with, as it arrived, kept in memory until
+  // the next full page load and never in browser storage – see "Browser
+  // storage can throw" in docs/patterns/client-scripts.md
   let introducerRef = "";
-  // The name the page shows for it, where it arrived as an introducer's handle
-  let introducerShown: string | null = null;
 
   function applyIntroducer(form: HTMLFormElement) {
     const arrived = new URLSearchParams(location.search).get("ref");
-    const ref = arrived?.toLowerCase();
-    if (arrived && ref && INTRODUCER_REF.test(ref)) {
-      introducerRef = ref;
-      introducerShown = introducerName(arrived);
+    if (arrived && INTRODUCER_REF.test(arrived.toLowerCase())) {
+      introducerRef = arrived;
     }
     if (!introducerRef) return;
 
     // The default value, so the reset after an inline success keeps it
     form.querySelector<HTMLInputElement>(
       "input[name=introducer]"
-    )!.defaultValue = introducerRef;
+    )!.defaultValue = introducerRef.toLowerCase();
 
     // Only a `ref` that arrived as an introducer's handle changes what the
     // page shows, and the name shown is read from it. Any other `ref` reaches
     // nothing but the hidden input
-    const shown = introducerShown;
+    const shown = introducerName(introducerRef);
     if (!shown) return;
 
     // Disabled as well as hidden, so the form can't send a second name the
@@ -689,8 +674,8 @@ const questions = [
     who.hidden = true;
     who.querySelector("input")!.disabled = true;
 
-    // What only an introduced visitor reads is held in templates, which
-    // render nothing until copied in here, each in place of its template
+    // See "Text in a page's script is in the page's HTML" in
+    // docs/patterns/client-scripts.md
     for (const template of document.querySelectorAll<HTMLTemplateElement>(
       "template[data-introduced]"
     )) {
@@ -700,7 +685,6 @@ const questions = [
       }
       template.replaceWith(copy);
     }
-    // And what a visitor with no link reads in its place goes
     for (const part of document.querySelectorAll<HTMLElement>(
       "[data-not-introduced]"
     )) {
@@ -714,12 +698,11 @@ const questions = [
 
   // The regular price is struck the first time the visitor scrolls to it. The
   // price line's `data-price-strike` holds its state (empty, then "pending",
-  // "run" and "seen"), which the rules in global.css key on and which makes a
-  // second call a no-op – see "The struck price" in
-  // docs/patterns/small-details.md
+  // "run" and "seen"), which the rules in global.css key on – see "The struck
+  // price" in docs/patterns/small-details.md
   function armPriceStrike() {
     const price = document.querySelector<HTMLElement>("[data-price-strike]");
-    if (!price || price.dataset.priceStrike) return;
+    if (!price) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // A price in view where the visitor lands, or above it, never plays,

@@ -436,12 +436,8 @@ html[data-theme="dark"] {
 }
 
 /* The struck price: the setup page strikes the regular price for a visitor on
-   an introducer's link, the first time they scroll to it. The price stands
-   in ink, a line draws through it in the accent and dries to the grey the
-   price falls back to, then the visitor's own price rises beside it. The
-   page's script arms it only when motion is allowed and marks it `seen` once
-   it has played. At rest, once seen and on a printed page, the `s` strikes
-   the price itself – see "The struck price" in
+   an introducer's link, the first time they scroll to it. At rest the `s`
+   strikes the price itself – see "The struck price" in
    docs/patterns/small-details.md. */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-price-strike="pending"] s,
@@ -458,14 +454,11 @@ html[data-theme="dark"] {
   [data-price-strike="run"] s {
     animation: price-set-aside 400ms ease-in 500ms both;
   }
-  /* The drawn line is the browser's own strikethrough, on a run of
-     non-breaking spaces laid over the price in the price's font. It sits
-     where the `s` strikes the price and is as thick, in every browser and at
-     every size, so nothing moves when the `s` takes over. The box's own clip
-     snaps to a whole pixel, where the `s` ends its line part-way through
-     one, so the box runs 1px past the price and the clip path ends the line
-     on the price's edge. The second `content` gives the spaces an empty
-     name, where that syntax is read. */
+  /* The drawn line is the browser's own strikethrough, on non-breaking spaces
+     laid over the price. The box runs 1px past the price and the clip path
+     ends on the price's edge, since the box's own clip snaps to a whole
+     pixel. The second `content` gives the spaces an empty name, where that
+     syntax is read. */
   [data-price-strike="run"] s::after {
     content: "\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0";
     content: "\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0" /
