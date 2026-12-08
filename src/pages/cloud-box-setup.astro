@@ -649,6 +649,8 @@ const questions = [
     if (!form || form.dataset.initialized) return;
     form.dataset.initialized = "true";
 
+    applyIntroducer(form);
+
     const button = form.querySelector<HTMLButtonElement>(
       "button[type=submit]"
     )!;
@@ -680,48 +682,36 @@ const questions = [
   // docs/patterns/client-scripts.md
   let introducerRef = "";
 
-  function initIntroducer() {
-    const form = document.querySelector<HTMLFormElement>(
-      "form[data-setup-form]"
-    );
-    const input = form?.querySelector<HTMLInputElement>(
-      "input[name=introducer]"
-    );
-    if (!form || !input || input.dataset.initialized) return;
-    input.dataset.initialized = "true";
-
+  function applyIntroducer(form: HTMLFormElement) {
     const ref = new URLSearchParams(location.search).get("ref")?.toLowerCase();
     if (ref && /^[a-z0-9-]{1,32}$/.test(ref)) introducerRef = ref;
     if (!introducerRef) return;
 
     // The default value, so the reset after an inline success keeps it
-    input.defaultValue = introducerRef;
+    form.querySelector<HTMLInputElement>(
+      "input[name=introducer]"
+    )!.defaultValue = introducerRef;
 
     // Only a listed introducer changes what the page shows. Text from the URL
     // reaches nothing but the hidden input
     const introducers: { ref: string; name: string }[] = JSON.parse(
       form.dataset.introducers!
     );
-    const introducer = introducers.find(({ ref }) => ref === introducerRef);
+    const introducer = introducers.find(row => row.ref === introducerRef);
     if (!introducer) return;
 
-    const field = form
-      .querySelector("[name=who_sent_you]")
-      ?.closest<HTMLElement>("div");
-    if (field) field.hidden = true;
+    form
+      .querySelector("[name=who_sent_you]")!
+      .closest<HTMLElement>("div")!.hidden = true;
 
+    // Absent while a founding place is Open or Held
     const slot = document.querySelector<HTMLElement>("[data-referral]");
     if (slot) {
-      slot.textContent = slot.dataset.line!.replace(
-        "{name}",
-        () => introducer.name
-      );
+      slot.textContent = slot.dataset.line!.replace("{name}", introducer.name);
     }
   }
 
   // See "Client scripts and View Transitions" in docs/patterns/client-scripts.md
   document.addEventListener("astro:page-load", initSetupForm);
-  document.addEventListener("astro:page-load", initIntroducer);
   initSetupForm();
-  initIntroducer();
 </script>
