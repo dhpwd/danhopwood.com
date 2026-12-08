@@ -48,16 +48,17 @@ const places: Place[] = [
   { place: "After that", price: "£950", status: "" },
 ];
 
-// One row per introducer. `ref` is the lower-case value in their link
-// (/cloud-box-setup?ref=<ref>) and `name` the name the page shows: a first
-// name, or the full name where the first name alone would misread. Adding an
-// introducer is a one-line edit here.
+// One row per introducer. `ref` is the value in their link
+// (/cloud-box-setup?ref=<ref>): their first and last name, lower case and
+// joined by a hyphen. `name` is the name the page shows, set per row: the
+// first name unless the row needs more. Adding an introducer is a one-line
+// edit here.
 type Introducer = {
   ref: string;
   name: string;
 };
 
-const introducers: Introducer[] = [{ ref: "danmurray", name: "Dan Murray" }];
+const introducers: Introducer[] = [{ ref: "dan-murray", name: "Dan Murray" }];
 
 // A row the page's script could never match fails the build. Its link would
 // show the passage in place of the line, and nothing would report it
