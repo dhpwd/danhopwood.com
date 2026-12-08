@@ -1,6 +1,6 @@
 # Small details
 
-The site's small details are a closed set of five – see "Small details are a closed set" in `docs/design-decisions.md`, with the options each rejected. The accent tint is built in "The accent at rest is a closed list" in `docs/patterns/colour.md`, and the full-size image in "Figures" in `docs/patterns/post-page.md`. The other three each need a technique of their own, below. Their rules live in `src/styles/global.css` outside any layer, as `.active-nav` does, so they outrank the utilities on the same element. Every rule that moves something sits behind `prefers-reduced-motion: no-preference`, and the scroll script also does nothing under reduced motion.
+The site's small details are a closed set of six – see "Small details are a closed set" in `docs/design-decisions.md`, with the options each rejected. The accent tint is built in "The accent at rest is a closed list" in `docs/patterns/colour.md`, and the full-size image in "Figures" in `docs/patterns/post-page.md`. The other four each need a technique of their own, below. Their rules live in `src/styles/global.css` outside any layer, as `.active-nav` does, so they outrank the utilities on the same element. Every rule that moves something sits behind `prefers-reduced-motion: no-preference`, and the scroll script also does nothing under reduced motion.
 
 ## The line of ink
 
@@ -32,7 +32,7 @@ The anti-pattern is `link-underline` on a box that isn't inline – an `inline-b
 
 **Problem:** a labelled row's rule draws the first time the visitor scrolls to it. A border can't draw, and a scroll listener reads layout on every frame. A row already in view where the page lands would play on arrival, which moves something the visitor didn't ask for.
 
-**Solution:** each ruled row carries a bare `data-rule` in its markup. `LedgerRow.astro` renders it on the homepage's Advisory, Cloud box, Featured and Recent posts rows, a post's Tags, Share and Source rows and the archive's months, and `Section.astro` unless `framed`. Rules that open or close a page stay still: the Build Notes row (`draw={false}`), the pagination's, the one above the previous and next posts and the footer's. So do the rules between the rows of a block, such as the price table's rows and the questions in `Questions.astro`: the block's own rule above draws for it.
+**Solution:** each ruled row carries a bare `data-rule` in its markup. `LedgerRow.astro` renders it on the homepage's Advisory, Cloud box, Featured and Recent posts rows, a post's Tags, Share and Source rows and the archive's months, and `Section.astro` unless `framed`. Rules that open or close a page stay still: the Build Notes row (`draw={false}`), the pagination's, the one above the previous and next posts and the footer's. So do the rules between the rows of a block, such as the questions in `Questions.astro`: the block's own rule above draws for it.
 
 ```astro
 <LedgerRow as="section" id="featured" label="Featured" class="py-6">
@@ -50,6 +50,27 @@ Anti-patterns:
 - A ruled row without `data-rule`, which stays still while the rows round it draw
 
 **When to use:** adding a ledger row ruled above, a `Section` or any other ruled block in the column.
+
+## The struck price
+
+**Problem:** on `/cloud-box-setup` a visitor on an introducer's link sees the regular price struck through beside their own, and the strike draws the first time they scroll to it. A `text-decoration` can't draw along its length. A line drawn as a box has to sit where the browser's strikethrough sits and be as thick, or the price jumps when the drawn line gives way to the real one, and each browser places and sizes a strikethrough its own way.
+
+**Solution:** the price line (`p[data-price-strike]` in `cloud-box-setup.astro`) holds the regular price in an `s`, then the visitor's price and "+ VAT", each a `.price-now`. At rest the `s` strikes the price itself. The page's script holds the line's state in the attribute, as `rule-draw.ts` does for a row:
+
+- `pending` – the regular price stands unstruck in the text colour, and the `.price-now` parts are transparent
+- `run` – set when an `IntersectionObserver` sees the whole line in view (`threshold: 1`, with no margin: `pending` hides the visitor's own price, so a line in full view always runs). After 500ms a line draws through the price over 400ms, in the accent to 45% and then the price's grey, as the price itself falls back to that grey. The visitor's price and "+ VAT" then rise 6px and fade in over 280ms, starting 820ms and 860ms after `run`
+- `seen` – set on the `animationend` of the last rise. No rule keys on it, so the price is back at rest
+
+It borrows the drawn rule's 400ms and accent-to-grey and the phone menu's `menu-rise` keyframes. The drawn line is the browser's own strikethrough: the `s` drops its decoration and its `::after` lays a run of non-breaking spaces over the price in the same font, struck through, which the `price-strike` keyframes reveal from the left with a `clip-path`. The line therefore lands on the pixels the `s` strikes at rest. The `::after` runs 1px past the price and the clip path stops on the price's edge, since the box's own clip snaps to a whole pixel where the `s` ends its line part-way through one. In Chromium at 1x, 2x and 3x between 390 and 1440 wide, the last frame of `run` and the first of `seen` differ by at most one colour level on a few pixels, and the played price matches a load under reduced motion exactly.
+
+It stays at rest under reduced motion, and where the price line is in view where the page lands, or above it (`landingY()`, as for a row's rule): a load at `#price-h`, or a reload or Back at or below the price. The rules sit behind `screen and (prefers-reduced-motion: no-preference)`, so a printed page and a change to reduced motion show the plain strikethrough. Without JavaScript the price line never leaves its template, and the visitor reads the regular price alone.
+
+Anti-patterns:
+
+- A drawn line placed by measurement (`top: 53%`, a height in `em`). It matches one browser at one size
+- Leaving the line in `run` once it has played. The drawn line then stands in for the strikethrough for the rest of the visit
+
+**When to use:** changing the setup page's price line or its strike. The detail is limited to that line: a second struck price is a design call, recorded in `docs/design-decisions.md` first.
 
 ## The icon's turn
 

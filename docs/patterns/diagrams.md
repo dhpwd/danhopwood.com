@@ -16,7 +16,7 @@ A diagram in a post or on a page is drawn in the page as an Astro component on t
 
 The figure takes the full column and is a size container (`container: diagram / inline-size`), with 14px text on a 1.45 line. `Diagram.astro`'s `<style is:global>` block holds the parts every diagram is drawn from, so they load only on a page that has a diagram. Each diagram's scoped `<style>` places them.
 
-- `dg-level` heads a level or zone in the accent, with its number in a grey `<span>`. `dg-label` is the same label in grey. Both are mono at 12px, weight 500, uppercase and tracked 0.04em, the status chip's size
+- `dg-level` heads a level or zone in the accent, with its number in a grey `<span>`. `dg-label` is the same label in grey. Both are mono at 12px, weight 500, uppercase and tracked 0.04em
 - `dg-mono` is 13px mono, for a literal string
 - `dg-card` has a 1px border, a 0.375rem radius and the page's ground behind it. `dg-tint` tints it, `dg-strong` gives it the connector grey as its border and `dg-fill` fills it with the text colour
 - `dg-name` is 17px at 600, and `dg-name-lg` makes it 20px

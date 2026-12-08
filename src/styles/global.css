@@ -435,6 +435,68 @@ html[data-theme="dark"] {
   }
 }
 
+/* The struck price: the setup page strikes the regular price for a visitor on
+   an introducer's link, the first time they scroll to it. At rest the `s`
+   strikes the price itself – see "The struck price" in
+   docs/patterns/small-details.md. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-price-strike="pending"] s,
+  [data-price-strike="run"] s {
+    position: relative;
+    text-decoration-line: none;
+  }
+  [data-price-strike="pending"] s {
+    color: var(--foreground);
+  }
+  [data-price-strike="pending"] .price-now {
+    opacity: 0;
+  }
+  [data-price-strike="run"] s {
+    animation: price-set-aside 400ms ease-in 500ms both;
+  }
+  /* The drawn line is the browser's own strikethrough, on non-breaking spaces
+     laid over the price. The box runs 1px past the price and the clip path
+     ends on the price's edge, since the box's own clip snaps to a whole
+     pixel. The second `content` gives the spaces an empty name, where that
+     syntax is read. */
+  [data-price-strike="run"] s::after {
+    content: "\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0";
+    content: "\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0\a0" /
+      "";
+    position: absolute;
+    inset: 0 -1px 0 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-decoration-line: line-through;
+    animation: price-strike 400ms var(--default-transition-timing-function)
+      500ms both;
+  }
+  [data-price-strike="run"] .price-now {
+    animation: menu-rise 280ms var(--default-transition-timing-function) 820ms
+      both;
+  }
+  [data-price-strike="run"] .price-now + .price-now {
+    animation-delay: 860ms;
+  }
+}
+@keyframes price-strike {
+  from {
+    clip-path: inset(0 100% 0 0);
+    text-decoration-color: var(--accent);
+  }
+  45% {
+    text-decoration-color: var(--accent);
+  }
+  to {
+    clip-path: inset(0 1px 0 0);
+  }
+}
+@keyframes price-set-aside {
+  from {
+    color: var(--foreground);
+  }
+}
+
 /* Icons answer the pointer: an icon inside a control turns or steps, and the
    control never moves. Keyed on a:hover, so a disabled LinkButton (a span)
    doesn't answer. */

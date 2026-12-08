@@ -16,7 +16,11 @@ const { id, title, items } = Astro.props;
 
 // The photo's size is important because Astro's image styles, outside
 // Tailwind's layers, set an automatic height. A photo too small for Astro to
-// crop square would otherwise keep its own proportions
+// crop square would otherwise keep its own proportions.
+//
+// On a phone a long role wraps to three lines, and a photo centred on the
+// whole attribution drops below the name. There the photo's top sits on the
+// name's cap height, 7px under the top of its line.
 ---
 
 {
@@ -28,7 +32,7 @@ const { id, title, items } = Astro.props;
             <blockquote class="border-s-4 border-accent/80 ps-5 text-[1.1875rem] leading-[1.55]">
               <p>{`“${quote}”`}</p>
             </blockquote>
-            <figcaption class="flex items-center gap-3 ps-6">
+            <figcaption class="flex items-start gap-3 ps-6 sm:items-center">
               {photo && (
                 <Image
                   src={photo}
@@ -36,7 +40,7 @@ const { id, title, items } = Astro.props;
                   aria-hidden="true"
                   width={96}
                   height={96}
-                  class="size-12! flex-none rounded-xl ring-1 ring-border"
+                  class="mt-1.75 size-12! flex-none rounded-xl ring-1 ring-border sm:mt-0"
                 />
               )}
               <div class="flex min-w-0 flex-col gap-0.5">

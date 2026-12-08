@@ -90,6 +90,24 @@ To check the patch, build a temporary post and a temporary Markdown page in `src
 
 **When to use:** naming a component, or when `astro check` reports ts(2440) on an import.
 
+## A formatting element in a template
+
+**Problem:** inside a `<template>` in an `.astro` file, the compiler (`@astrojs/compiler` 2.13.0) mishandles a formatting element (`a`, `b`, `em`, `s`, `strong` and the like) that holds the template's last `{…}` expression. The element renders correctly inside the template, and a second copy is emitted after the template, sometimes behind an empty one, and left open round the content that follows it: in the cases checked, to the end of the page's `<main>`. With an `s` that strikes through the rest of the page, and with a `strong` it sets it bold. The build passes.
+
+```astro
+<div><template><p><s>{price}</s></p></template></div>
+<p>The next paragraph</p>
+<!-- builds as:
+<div><template><p><s>£950</s></p></template></div><s>
+<p>The next paragraph</p> … </s> -->
+```
+
+A formatting element with no expression in it is safe, and so is one whose expression is followed, later in the same template, by an expression outside any formatting element. A `span` with a class in the element's place is safe either way. Outside a template the same markup builds correctly.
+
+**Solution:** in a template, keep a later expression outside the formatting element, or use a `span` with the classes that style it. The price line's template in `cloud-box-setup.astro` keeps its `s`, which a screen reader and a page without styles need, because the visitor's own price follows it in a `span`. After any edit to a template, count the element's tags in the built page (`grep -o '<s[ >]' dist/<page>/index.html`): one more than the source has means a stray.
+
+**When to use:** adding or editing a `<template>` in an `.astro` file, or a page whose text turns bold, struck or linked from one point down.
+
 ## Class names in build-time code reach the CSS
 
 **Problem:** Tailwind v4 finds its classes by scanning every source file it isn't told to skip, not only templates. A build-time module that names classes as strings, such as a selector in an integration, is read the same way, and any name no page uses yet adds a rule to the site's CSS. The stylesheet's hashed file name then changes, and with it every page's HTML, though no page uses the rule. Nothing in the build reports it.
