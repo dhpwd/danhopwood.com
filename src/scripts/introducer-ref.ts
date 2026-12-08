@@ -7,7 +7,10 @@ export const INTRODUCER_REF = /^[a-z0-9-]{1,32}$/;
 // characters at most. Only a `ref` that arrives in exactly this form changes
 // what the page shows. The site keeps no list of introducers: the name shown
 // is read from the handle – see "Web3Forms" in docs/external-services.md.
-export const INTRODUCER_HANDLE = /^(?=.{1,32}$)[a-z]+(?:-[a-z]+)+$/;
+// A last part of "newsletter" is not a name: it is the `ref` a Ghost
+// newsletter adds to the links in its emails.
+export const INTRODUCER_HANDLE =
+  /^(?=.{1,32}$)(?!.*-newsletter$)[a-z]+(?:-[a-z]+)+$/;
 
 // The name the page shows for a handle: its first part as the first name,
 // then the initial of its last part with no full stop (jane-doe reads
