@@ -592,12 +592,14 @@ const questions = [
             placeholder="e.g. 4 repos, Linear and Slack connectors, agents that review PRs while I'm away"
             required
           />
-          <Field
-            id="setup-who-sent-you"
-            name="who_sent_you"
-            label="Who introduced you (optional)"
-            autocomplete="off"
-          />
+          <div data-who-sent-you>
+            <Field
+              id="setup-who-sent-you"
+              name="who_sent_you"
+              label="Who introduced you (optional)"
+              autocomplete="off"
+            />
+          </div>
           <div class="flex flex-col items-start gap-2">
             <Button type="submit">Request setup</Button>
             <p class="text-sm" role="status" data-setup-status></p>
@@ -723,9 +725,9 @@ const questions = [
 
     // Disabled as well as hidden, so the form can't send a second name the
     // visitor can't see
-    const who = form.querySelector<HTMLInputElement>("[name=who_sent_you]")!;
-    who.disabled = true;
-    who.closest<HTMLElement>("div")!.hidden = true;
+    const who = form.querySelector<HTMLElement>("[data-who-sent-you]")!;
+    who.hidden = true;
+    who.querySelector("input")!.disabled = true;
 
     // Absent while a founding place is Open or Held
     const slot = document.querySelector<HTMLElement>("[data-referral]");
