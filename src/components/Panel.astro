@@ -1,12 +1,15 @@
 ---
 // A bordered card under a mono label. `strong` draws the border and the
-// label in the text colour, for the card the reader should end on.
+// label in the text colour, for the card the reader should end on. The label
+// is the `label` prop, or the `label` slot where it holds more than text.
+// `labelAs` sets its element where the card isn't under a section's heading.
 type Props = {
-  label: string;
+  label?: string;
   strong?: boolean;
+  labelAs?: "h3" | "p";
 };
 
-const { label, strong = false } = Astro.props;
+const { label, strong = false, labelAs: Label = "h3" } = Astro.props;
 ---
 
 <div
@@ -15,8 +18,8 @@ const { label, strong = false } = Astro.props;
     strong ? "border-foreground/60" : "border-border",
   ]}
 >
-  <h3 class:list={["label-caps", { "text-foreground/75": !strong }]}>
-    {label}
-  </h3>
+  <Label class:list={["label-caps", { "text-foreground/75": !strong }]}>
+    <slot name="label">{label}</slot>
+  </Label>
   <slot />
 </div>

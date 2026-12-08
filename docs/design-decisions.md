@@ -23,7 +23,7 @@ Rejected: neutral `#1a1a1a`, which has nothing of the site's own in it.
 
 ## The accent at rest is a closed list
 
-At rest, the accent appears only on the mono line above a page's title (the `eyebrow`), the one filled action, prose marks (list markers and the blockquote rule), the active nav item, the current chapter's time while the setup page's walkthrough plays (the active nav item's counterpart), the week chosen on the setup page's chart of merged PRs (the same counterpart – see "A chart is a diagram with one switch") and the reading progress bar. A drawn diagram's level labels take it too – see "A diagram is ink, with the accent on its level labels". Hover, press and focus use it on every control, except that text fields focus in the text colour. A row's rule and label take it for under 400ms as the visitor scrolls to the row, which is motion, not rest – see "Small details are a closed set".
+At rest, the accent appears only on the mono line above a page's title (the `eyebrow`), the one filled action, prose marks (list markers and the blockquote rule), the active nav item, the current chapter's time while the setup page's walkthrough plays (the active nav item's counterpart), the week chosen on the setup page's chart of merged PRs (the same counterpart – see "A chart is a diagram with one switch") and the reading progress bar. A drawn diagram's level labels take it too – see "A diagram is ink, with the accent on its level labels". Hover, press and focus use it on every control, except that text fields focus in the text colour. A row's rule and label take it for under 400ms as the visitor scrolls to the row, and so does the line that strikes the setup page's regular price, which is motion, not rest – see "Small details are a closed set".
 
 Rejected: frames, status chips, link titles and search result titles in the accent. Each reads as an error or a warning in a red.
 
@@ -32,12 +32,6 @@ Rejected: frames, status chips, link titles and search result titles in the acce
 A focused field takes a `--foreground` border and ring. The accent stays on the action.
 
 Rejected: an accent focus, which reads as a validation error round a field.
-
-## The Open chip is an ink outline
-
-"Open" on `/cloud-box-setup` is a 60% text-colour border with text in the text colour. "Held" and "Taken" sit on `--muted`.
-
-Rejected: the accent, which reads as a warning, and a green, which adds a second semantic colour.
 
 ## The setup page's video opens under a drawing of the server
 
@@ -77,6 +71,20 @@ Rejected:
 - Bordered cards, a second boxed block competing with the closing form's frame, whose columns come out uneven when quotes differ in length
 - A visible heading over a single quote
 - A `Review` node in the JSON-LD graph, which nobody has asked for
+
+## The setup page states one price, and tells an introduced visitor at the top
+
+The Price section of `/cloud-box-setup` opens on one figure: the price in `title-page` at the heading weight, with "+ VAT" beside it in grey, then its paragraphs and four details. A visitor on an introducer's link reads a note under the opening paragraph, in the ink frame the "After" card uses, that says who sent them, what they save and what the introducer gets, with a link to the price. Their Price section shows the regular price struck through and their own beside it, under a "Your price" label – see "Small details are a closed set". A visitor with no such link reads nothing about introductions beyond the form's optional field. The site keeps no list of introducers: the name shown is read from the link, as a first name and the surname's initial.
+
+Rejected:
+
+- The introducer's line as a paragraph inside the Price section, most of the way down the page, where it is easy to miss
+- One bold sentence at the top, with the line framed above a two-row table of prices
+- A labelled row above the title, with the table kept
+- A frame or a tint in the accent, which reads as a warning
+- The price as a mono figure near the body's size, which reads as weak once it stands alone
+- A passage that tells every visitor about introductions
+- A list of introducers in the page's data, which needs a deploy for each one and puts each name in the page's source
 
 ## Titles are Geist at 600
 
@@ -256,17 +264,20 @@ Rejected:
 
 Motion runs only in response to something the visitor does, lasts 400ms or less, is hand-rolled rather than a library and is removed under `prefers-reduced-motion: reduce`.
 
-The one exception is the drawing the walkthrough opens on at `/cloud-box-setup`, whose story plays once on load at the full column, for about three seconds, and is removed under reduced motion. A window that crosses into the full column plays it again.
+There are two exceptions, both on `/cloud-box-setup`. The drawing the walkthrough opens on plays its story once on load at the full column, for about three seconds, and is removed under reduced motion. A window that crosses into the full column plays it again.
+
+The struck price, for a visitor on an introducer's link, answers the visitor's scroll and each movement in it is 400ms or less, but the sequence runs about 1.1 seconds from the price coming into view: a 500ms hold, a 400ms line, then two 280ms rises that end at 1,100ms and 1,140ms. It is removed under reduced motion – see "Small details are a closed set".
 
 ## Small details are a closed set
 
-The site carries five small details that answer the visitor, for the whole site rather than per page. The set is closed. Later work adds a detail only by replacing a member, with an entry here. How the last three are built is in `docs/patterns/small-details.md`.
+The site carries six small details that answer the visitor. The first five are for the whole site rather than per page, and the sixth is limited to one line on one page. The set is closed. Later work adds a detail only by replacing a member, with an entry here. How the last four are built is in `docs/patterns/small-details.md`.
 
 1. Selected text, search matches and the phone's tap flash share the accent tint
 2. A post's image opens at full size on a click, a tap, Enter or Space. Rejected: a link to the image file, which leaves the site, and a sideways-scrolling figure, which loses the overview
 3. Links ink in. Under the pointer a solid line in the link's colour draws over the dashed underline from the left, and leaves to the right. It aims to cover the dashes, so no dash shows beside it. The measured limits are in "The line of ink" in `docs/patterns/small-details.md`. The line is 1px, and one device pixel more on a high-density screen, where the line and the dashes snap to device pixels separately. The dashes rest at a sharp 1px, so the line can cover them: in Chromium that also makes them about 3.5px long with 1.5px gaps at every size, as Firefox's already were. A post title, which has no underline at rest, gets the line alone. On a phone the tap flash answers the tap. Rejected: the dashes at the browser's own thickness, 0.1em blurred across two pixel rows in Chromium, which no thin line covers, and a 1px line on a high-density screen, which leaves a device row of dash beside it on some links
 4. The page rules itself. The first time the visitor scrolls to a labelled row, its rule draws across in the accent and dries to the border colour, and its label with it. A row already in view on arrival stays still. On a phone, opening the menu draws its rule and lifts its rows
 5. Icons answer the pointer. An arrow steps 3px, a profile or share icon tilts, the moon tilts and the sun turns one notch, and the control itself never moves – see "One interaction behaviour". On a phone the theme toggle's morph answers a tap
+6. The price strikes itself. On `/cloud-box-setup`, a visitor on an introducer's link sees the regular price struck through beside their own. The first time they scroll to it the regular price stands in ink, a line draws through it in the accent and dries to the price's grey, and their own price and "+ VAT" rise in beside it. A price already in view on arrival, or above it, stays still, and at rest it is a plain strikethrough. It borrows the drawn rule's 400ms and accent-to-grey and the phone menu's rise. It is limited to that one price line. Rejected: a plain strikethrough with no motion, and the visitor's price followed by "+ VAT instead of" the regular one
 
 The reading progress bar, the theme toggle's icon morph and the copy button's "Copied" label predate the set and sit outside it, and so do the walkthrough's widening and its drawing's run on `/cloud-box-setup`, which belong to one part on one page.
 

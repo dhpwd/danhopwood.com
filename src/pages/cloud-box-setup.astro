@@ -7,9 +7,9 @@ import PageIntro from "@/components/PageIntro.astro";
 import Section from "@/components/Section.astro";
 import Panel from "@/components/Panel.astro";
 import Detail from "@/components/Detail.astro";
+import IntroducedNote from "@/components/IntroducedNote.astro";
 import MarkedList from "@/components/MarkedList.astro";
 import Questions from "@/components/Questions.astro";
-import StatusChip from "@/components/StatusChip.astro";
 import Testimonials from "@/components/Testimonials.astro";
 import Field from "@/components/Field.astro";
 import Button from "@/components/Button.astro";
@@ -31,21 +31,22 @@ const heading = "Claude Code that keeps working when your laptop is shut";
 const opening =
   "I'll set up an always-on server that runs Claude Code with your projects, skills and connectors, so your agents keep going with your laptop in your bag. You keep working in the Claude app as you do now, with your whole setup on your phone too.";
 
-// One row per place. Changing a place's status is a one-line edit here: the
-// table and its chip both follow from it. The empty status marks the
-// regular-price row.
-type Place = {
-  place: string;
-  price: string;
-  status: "Held" | "Open" | "Taken" | "";
-};
+// The one price a new visitor pays, before VAT
+const price = "£950";
 
-const places: Place[] = [
-  { place: "First", price: "£350", status: "Taken" },
-  { place: "Second", price: "£500", status: "Taken" },
-  { place: "Third", price: "£650", status: "Taken" },
-  { place: "After that", price: "£950", status: "" },
-];
+// What an introduced buyer pays, and what the introducer gets
+const referral = { price: "£850", reward: "£50" };
+
+// A price is "£" and whole pounds, with or without thousands separators.
+// Anything else fails the build, since the saving in the referral copy is
+// computed from it and a misread price would print there
+const pounds = (amount: string) => {
+  if (!/^£(\d{1,3}(,\d{3})+|\d+)$/.test(amount)) {
+    throw new Error(`No amount in price "${amount}"`);
+  }
+  return Number(amount.replace(/[£,]/g, ""));
+};
+const saving = `£${pounds(price) - pounds(referral.price)}`;
 
 // The walkthrough's file on Vercel Blob. Its name carries the file's content
 // hash, so a new encode is a new URL – see "Vercel Blob" in
@@ -145,6 +146,28 @@ const questions = [
     >
       <PageIntro eyebrow="Done-for-you setup" title={heading}>
         {opening}
+        <Fragment slot="note">
+          <IntroducedNote>
+            <div class="max-w-measure">
+              <Panel strong labelAs="p">
+                <Fragment slot="label">Your introduction</Fragment>
+                <p>
+                  <span data-introducer-name></span> sent you, so you get {
+                    saving
+                  } off your first setup ({referral.price} + VAT instead of {
+                    price
+                  }). If you go ahead, they'll get {referral.reward} from me as a
+                  thank you.
+                </p>
+                <p>
+                  <a href="#price-h" class="interactive link-underline"
+                    >See your price</a
+                  >
+                </p>
+              </Panel>
+            </div>
+          </IntroducedNote>
+        </Fragment>
       </PageIntro>
 
       <Walkthrough
@@ -381,49 +404,33 @@ const questions = [
       />
 
       <Section id="price" title="Price">
-        <p>
-          The price is one-off, plus VAT. The first three places are at a
-          founding price, because you'd be among the first people I've set this
-          up for and I'll ask for your feedback on how it went.
+        <p class="flex flex-wrap items-baseline gap-x-3" data-not-introduced>
+          <span class="title-page font-semibold tabular-nums">{price}</span>
+          <span class="text-foreground/75">+ VAT</span>
         </p>
-        <table class="w-full border-collapse tabular-nums">
-          <thead>
-            <tr>
-              {
-                ["Place", "Price", "Status"].map(column => (
-                  <th
-                    scope="col"
-                    class="border-b border-border py-3 pr-2 text-left label-caps text-foreground/75 last:pr-0 last:text-right"
-                  >
-                    {column}
-                  </th>
-                ))
-              }
-            </tr>
-          </thead>
-          <tbody>
-            {
-              places.map(({ place, price, status }) => (
-                <tr class:list={{ "text-foreground/75": !status }}>
-                  <td class="border-b border-border py-3 pr-2">{place}</td>
-                  <td
-                    class:list={[
-                      "border-b border-border py-3 pr-2 font-mono",
-                      status
-                        ? "text-[1.375rem] font-semibold tracking-[-0.02em]"
-                        : "text-lg font-medium",
-                    ]}
-                  >
-                    {price}
-                  </td>
-                  <td class="border-b border-border py-3 text-right">
-                    {status && <StatusChip {status} />}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+        <!-- The expression after the `s` keeps the compiler from repeating the
+        `s` after the template – see "A formatting element in a template" in
+        docs/patterns/astro-build.md -->
+        <template data-introduced>
+          <div class="flex flex-col gap-1.5">
+            <p class="label-caps">Your price</p>
+            <p class="flex flex-wrap items-baseline gap-x-3" data-price-strike>
+              <s class="title-page font-normal text-foreground/75 tabular-nums">
+                <span class="sr-only">was</span>
+                {price}
+              </s>
+              <span class="price-now title-page font-semibold tabular-nums">
+                <span class="sr-only">now</span>
+                {referral.price}
+              </span>
+              <span class="price-now text-foreground/75">+ VAT</span>
+            </p>
+          </div>
+        </template>
+        <p>
+          It's a one-off price that covers the build, the handover call and 14
+          days of fixes.
+        </p>
         <p>
           Hard for me to tell you exactly what you'll get back for that, but my
           own output is now 4.6 times what it was before I moved onto the server
@@ -431,14 +438,14 @@ const questions = [
           further up).
         </p>
         <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+          <Detail label="Payment">
+            <p>
+              I'll send you a Stripe invoice that's due within 48 hours. Work
+              starts once it's paid.
+            </p>
+          </Detail>
           <Detail label="Timing">
             <p>I'll offer you a call within a week of payment.</p>
-          </Detail>
-          <Detail label="Holding a place">
-            <p>
-              A yes holds your place for 48 hours from when I send the invoice.
-              Work starts once it's paid.
-            </p>
           </Detail>
           <Detail label="Guarantee">
             <p>
@@ -508,6 +515,7 @@ const questions = [
             value="Cloud box setup enquiry via danhopwood.com"
           />
           <input type="hidden" name="from_name" value="danhopwood.com" />
+          <input type="hidden" name="introducer" value="" />
           <input
             type="checkbox"
             name="botcheck"
@@ -539,6 +547,14 @@ const questions = [
             placeholder="e.g. 4 repos, Linear and Slack connectors, agents that review PRs while I'm away"
             required
           />
+          <div data-who-sent-you>
+            <Field
+              id="setup-who-sent-you"
+              name="who_sent_you"
+              label="Who introduced you (optional)"
+              autocomplete="off"
+            />
+          </div>
           <div class="flex flex-col items-start gap-2">
             <Button type="submit">Request setup</Button>
             <p class="text-sm" role="status" data-setup-status></p>
@@ -560,6 +576,9 @@ const questions = [
 </Layout>
 
 <script>
+  import { INTRODUCER_REF, introducerName } from "@/scripts/introducer-ref";
+  import { landingY } from "@/scripts/landing";
+
   const SUCCESS_LINE =
     "Thanks, that's with me. I'll reply by email, and nothing's booked until I send the invoice.";
 
@@ -631,7 +650,113 @@ const questions = [
       // docs/patterns/client-scripts.md
       button.focus();
     });
+
+    // After the submit listener, so a throw here can't leave the form on its
+    // native POST
+    applyIntroducer(form);
   }
+
+  // The `ref` the visitor arrived with, kept in memory until the next full
+  // page load and never in browser storage – see "Browser storage can throw"
+  // in docs/patterns/client-scripts.md
+  let introducerRef = "";
+  // The name the page shows for it, where it arrived as an introducer's handle
+  let introducerShown: string | null = null;
+
+  function applyIntroducer(form: HTMLFormElement) {
+    const arrived = new URLSearchParams(location.search).get("ref");
+    const ref = arrived?.toLowerCase();
+    if (arrived && ref && INTRODUCER_REF.test(ref)) {
+      introducerRef = ref;
+      introducerShown = introducerName(arrived);
+    }
+    if (!introducerRef) return;
+
+    // The default value, so the reset after an inline success keeps it
+    form.querySelector<HTMLInputElement>(
+      "input[name=introducer]"
+    )!.defaultValue = introducerRef;
+
+    // Only a `ref` that arrived as an introducer's handle changes what the
+    // page shows, and the name shown is read from it. Any other `ref` reaches
+    // nothing but the hidden input
+    const shown = introducerShown;
+    if (!shown) return;
+
+    // Disabled as well as hidden, so the form can't send a second name the
+    // visitor can't see
+    const who = form.querySelector<HTMLElement>("[data-who-sent-you]")!;
+    who.hidden = true;
+    who.querySelector("input")!.disabled = true;
+
+    // What only an introduced visitor reads is held in templates, which
+    // render nothing until copied in here, each in place of its template
+    for (const template of document.querySelectorAll<HTMLTemplateElement>(
+      "template[data-introduced]"
+    )) {
+      const copy = template.content.cloneNode(true) as DocumentFragment;
+      for (const name of copy.querySelectorAll("[data-introducer-name]")) {
+        name.textContent = shown;
+      }
+      template.replaceWith(copy);
+    }
+    // And what a visitor with no link reads in its place goes
+    for (const part of document.querySelectorAll<HTMLElement>(
+      "[data-not-introduced]"
+    )) {
+      part.hidden = true;
+    }
+
+    armPriceStrike();
+  }
+
+  let strikeObserver: IntersectionObserver | undefined;
+
+  // The regular price is struck the first time the visitor scrolls to it. The
+  // price line's `data-price-strike` holds its state (empty, then "pending",
+  // "run" and "seen"), which the rules in global.css key on and which makes a
+  // second call a no-op – see "The struck price" in
+  // docs/patterns/small-details.md
+  function armPriceStrike() {
+    const price = document.querySelector<HTMLElement>("[data-price-strike]");
+    if (!price || price.dataset.priceStrike) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // A price in view where the visitor lands, or above it, never plays,
+    // since nothing the visitor did brought it there
+    const top = price.getBoundingClientRect().top + window.scrollY;
+    if (top < landingY() + window.innerHeight) {
+      price.dataset.priceStrike = "seen";
+      return;
+    }
+
+    price.dataset.priceStrike = "pending";
+    strikeObserver = new IntersectionObserver(
+      (entries, self) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        price.dataset.priceStrike = "run";
+        self.disconnect();
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 1 }
+    );
+    strikeObserver.observe(price);
+  }
+
+  // "+ VAT" rises last. Once it has, the price goes back to its own
+  // strikethrough. The phone menu plays menu-rise too, outside a price line
+  document.addEventListener("animationend", event => {
+    if (event.animationName !== "menu-rise") return;
+    const part = event.target as HTMLElement;
+    const price = part.closest<HTMLElement>('[data-price-strike="run"]');
+    if (price && part === price.lastElementChild) {
+      price.dataset.priceStrike = "seen";
+    }
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    strikeObserver?.disconnect();
+    strikeObserver = undefined;
+  });
 
   // See "Client scripts and View Transitions" in docs/patterns/client-scripts.md
   document.addEventListener("astro:page-load", initSetupForm);

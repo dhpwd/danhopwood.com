@@ -1,0 +1,35 @@
+---
+import { INTRODUCER_HANDLE } from "@/scripts/introducer-ref";
+
+// What a visitor on an introducer's link reads in the first screen. It is held
+// in a template, which renders nothing, and the script here puts it in place
+// as the page is read, before the first paint, so nothing under it moves –
+// see "Client scripts and View Transitions" in docs/patterns/client-scripts.md.
+// The page's own script copies in every other `template[data-introduced]`,
+// and this one on a return to the page within the tab, when the URL no longer
+// holds the `ref`.
+//
+// An inline script can't import, so it repeats `introducerName` from
+// src/scripts/introducer-ref.ts: change the two together.
+---
+
+<template data-introduced><slot /></template>
+<script is:inline define:vars={{ handlePattern: INTRODUCER_HANDLE.source }}>
+  const ref = new URLSearchParams(location.search).get("ref");
+  const template = document.currentScript.previousElementSibling;
+  if (
+    ref &&
+    new RegExp(handlePattern).test(ref) &&
+    template instanceof HTMLTemplateElement
+  ) {
+    const parts = ref.split("-");
+    const first = parts[0];
+    const last = parts[parts.length - 1];
+    const shown = `${first[0].toUpperCase()}${first.slice(1)} ${last[0].toUpperCase()}`;
+    const copy = template.content.cloneNode(true);
+    for (const name of copy.querySelectorAll("[data-introducer-name]")) {
+      name.textContent = shown;
+    }
+    template.replaceWith(copy);
+  }
+</script>
