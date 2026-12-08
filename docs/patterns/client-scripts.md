@@ -73,3 +73,11 @@ A page the router swaps out keeps loading its video, which then takes the line f
 Without the script, a plain `<video controls preload="metadata">` in a `noscript` block stands in, and `[data-walkthrough]:has(noscript video)` hides the Play control, so the player sits under the drawing. The chapters and the copy's links go to `#walkthrough-video`, which holds Play, the player and that block, so without the script they land on the player rather than the drawing. A `noscript` block's contents are elements only when scripting is off, and the router's swapped-in page drops them, so the selector matches only a visit with no script, down to the browser floor. `@media (scripting: none)` needs Chrome 120 and Safari 17, above the floor in "Nested CSS and the CSS build target" in `docs/patterns/astro-build.md`.
 
 **When to use:** any video that should start the moment it is pressed.
+
+## Text in a page's script is in the page's HTML
+
+**Problem:** Astro inlines a processed `<script>` into the page's HTML when it is small enough ([Script processing](https://docs.astro.build/en/guides/client-side-scripts/#script-processing)), and the script is the same whatever the page's data. Copy held in a script as a string is therefore in the HTML of every state of the page, including a state that must not carry it. The page looks right in a browser, since the script never shows the string there, and only a search of the built HTML finds it.
+
+**Solution:** render the copy at build, as a data attribute on the element the script fills, and render that element only in the states that may carry it. The script reads the attribute and holds no copy of its own. On `/cloud-box-setup` the line that names an introducer is `data-line` on the `[data-referral]` paragraph, with `{name}` for the script to replace. While a founding place is Open or Held the paragraph isn't rendered, so neither the passage nor the line is in the HTML or the Markdown twin. Pass the replacement as a function (`replace("{name}", () => name)`), since a `$` in a replacement string is read as a pattern.
+
+**When to use:** any copy a script shows that some state of the page must not contain. Check with a `grep` of the built page in that state, not in the browser.
