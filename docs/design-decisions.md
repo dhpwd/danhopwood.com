@@ -25,7 +25,7 @@ Rejected: neutral `#1a1a1a`, which has nothing of the site's own in it.
 
 At rest, the accent appears only on the mono line above a page's title (the `eyebrow`), the one filled action, prose marks (list markers and the blockquote rule), the active nav item, the current chapter's time while the setup page's walkthrough plays (the active nav item's counterpart), the week chosen on the setup page's chart of merged PRs (the same counterpart – see "A chart is a diagram with one switch") and the reading progress bar. A drawn diagram's level labels take it too – see "A diagram is ink, with the accent on its level labels". Hover, press and focus use it on every control, except that text fields focus in the text colour. A row's rule and label take it for under 400ms as the visitor scrolls to the row, and so does the line that strikes the setup page's regular price, which is motion, not rest – see "Small details are a closed set".
 
-Rejected: frames, status chips, link titles and search result titles in the accent. Each reads as an error or a warning in a red.
+Rejected: frames, link titles and search result titles in the accent. Each reads as an error or a warning in a red.
 
 ## Text fields focus in the text colour
 
@@ -279,7 +279,7 @@ The site carries six small details that answer the visitor. The first five are f
 5. Icons answer the pointer. An arrow steps 3px, a profile or share icon tilts, the moon tilts and the sun turns one notch, and the control itself never moves – see "One interaction behaviour". On a phone the theme toggle's morph answers a tap
 6. The price strikes itself. On `/cloud-box-setup`, a visitor on an introducer's link sees the regular price struck through beside their own. The first time they scroll to it the regular price stands in ink, a line draws through it in the accent and dries to the price's grey, and their own price and "+ VAT" rise in beside it. A price already in view on arrival, or above it, stays still, and at rest it is a plain strikethrough. It borrows the drawn rule's 400ms and accent-to-grey and the phone menu's rise. It is limited to that one price line. Rejected: a plain strikethrough with no motion, and the visitor's price followed by "+ VAT instead of" the regular one
 
-The reading progress bar, the theme toggle's icon morph and the copy button's "Copied" label predate the set and sit outside it, and so do the walkthrough's widening and its drawing's run on `/cloud-box-setup`, which belong to one part on one page.
+The reading progress bar, the theme toggle's icon morph and the copy button's "Copied" label predate the set and sit outside it, and so do the walkthrough's widening and its drawing's run on `/cloud-box-setup`, which belong to the walkthrough alone.
 
 Rejected:
 

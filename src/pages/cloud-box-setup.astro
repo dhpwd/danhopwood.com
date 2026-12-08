@@ -142,7 +142,7 @@ const questions = [
       <PageIntro eyebrow="Done-for-you setup" title={heading}>
         {opening}
         <IntroducedNote slot="note">
-          <div class="max-w-measure">
+          <div class="max-w-measure wrap-break-word">
             <Panel strong labelAs="p" label="Your introduction">
               <p>
                 <span data-introducer-name></span> sent you, so you get {saving} off
@@ -650,11 +650,36 @@ const questions = [
   // storage can throw" in docs/patterns/client-scripts.md
   let introducerRef = "";
 
-  function applyIntroducer(form: HTMLFormElement) {
-    const arrived = new URLSearchParams(location.search).get("ref");
-    if (arrived && INTRODUCER_REF.test(arrived.toLowerCase())) {
-      introducerRef = arrived;
+  // A `ref` in the URL replaces the one held, and one the form can't carry
+  // clears it
+  function holdIntroducer(url: URL | Location) {
+    const arrived = new URLSearchParams(url.search).get("ref");
+    if (arrived !== null) {
+      introducerRef = INTRODUCER_REF.test(arrived.toLowerCase()) ? arrived : "";
     }
+  }
+
+  // See "Text in a page's script is in the page's HTML" in
+  // docs/patterns/client-scripts.md
+  function showIntroduced(page: Document, shown: string) {
+    for (const template of page.querySelectorAll<HTMLTemplateElement>(
+      "template[data-introduced]"
+    )) {
+      const copy = template.content.cloneNode(true) as DocumentFragment;
+      for (const name of copy.querySelectorAll("[data-introducer-name]")) {
+        name.textContent = shown;
+      }
+      template.replaceWith(copy);
+    }
+    for (const part of page.querySelectorAll<HTMLElement>(
+      "[data-not-introduced]"
+    )) {
+      part.hidden = true;
+    }
+  }
+
+  function applyIntroducer(form: HTMLFormElement) {
+    holdIntroducer(location);
     if (!introducerRef) return;
 
     // The default value, so the reset after an inline success keeps it
@@ -674,23 +699,7 @@ const questions = [
     who.hidden = true;
     who.querySelector("input")!.disabled = true;
 
-    // See "Text in a page's script is in the page's HTML" in
-    // docs/patterns/client-scripts.md
-    for (const template of document.querySelectorAll<HTMLTemplateElement>(
-      "template[data-introduced]"
-    )) {
-      const copy = template.content.cloneNode(true) as DocumentFragment;
-      for (const name of copy.querySelectorAll("[data-introducer-name]")) {
-        name.textContent = shown;
-      }
-      template.replaceWith(copy);
-    }
-    for (const part of document.querySelectorAll<HTMLElement>(
-      "[data-not-introduced]"
-    )) {
-      part.hidden = true;
-    }
-
+    showIntroduced(document, shown);
     armPriceStrike();
   }
 
@@ -713,6 +722,8 @@ const questions = [
       return;
     }
 
+    // No margin: "pending" hides the visitor's own price, so a line in full
+    // view always runs
     price.dataset.priceStrike = "pending";
     strikeObserver = new IntersectionObserver(
       (entries, self) => {
@@ -720,7 +731,7 @@ const questions = [
         price.dataset.priceStrike = "run";
         self.disconnect();
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 1 }
+      { threshold: 1 }
     );
     strikeObserver.observe(price);
   }
@@ -736,9 +747,17 @@ const questions = [
     }
   });
 
-  document.addEventListener("astro:before-swap", () => {
+  document.addEventListener("astro:before-swap", ({ newDocument, to }) => {
     strikeObserver?.disconnect();
     strikeObserver = undefined;
+
+    // On a return within the tab the inline script doesn't run again, so the
+    // note goes into the incoming page here: the router restores the scroll
+    // position, and rule-draw.ts measures its rows, with the note in place
+    if (!newDocument.querySelector("form[data-setup-form]")) return;
+    holdIntroducer(to);
+    const shown = introducerName(introducerRef);
+    if (shown) showIntroduced(newDocument, shown);
   });
 
   // See "Client scripts and View Transitions" in docs/patterns/client-scripts.md
