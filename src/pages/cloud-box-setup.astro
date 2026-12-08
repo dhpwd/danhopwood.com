@@ -47,6 +47,33 @@ const places: Place[] = [
   { place: "After that", price: "£950", status: "" },
 ];
 
+// One row per introducer. `ref` is the lower-case value in their link
+// (/cloud-box-setup?ref=<ref>) and `name` the first name the page shows.
+// Adding an introducer is a one-line edit here.
+type Introducer = {
+  ref: string;
+  name: string;
+};
+
+const introducers: Introducer[] = [];
+
+// What an introduced buyer pays, and what the introducer gets
+const referral = { price: "£850", reward: "£50" };
+
+const pounds = (price: string) => Number(price.replace("£", ""));
+const regularPrice = places.find(({ status }) => !status)!.price;
+const saving = `£${pounds(regularPrice) - pounds(referral.price)}`;
+
+// The introduced price is a saving only against the regular price, so the
+// referral passage waits until every founding place is taken
+const foundingTaken = places.every(
+  ({ status }) => !status || status === "Taken"
+);
+const referralPassage = `If someone introduces you, you get ${saving} off your first setup (${referral.price} + VAT instead of ${regularPrice}) and they get ${referral.reward}. To introduce someone, ask me for a link.`;
+// Replaces the passage for a visitor who arrived through a listed introducer's
+// link. The page's script puts that row's `name` in place of `{name}`
+const referralLine = `{name} sent you, so you get ${saving} off your first setup (${referral.price} + VAT instead of ${regularPrice}). If you go ahead, they'll get ${referral.reward} from me as a thank you.`;
+
 // The walkthrough's file on Vercel Blob. Its name carries the file's content
 // hash, so a new encode is a new URL – see "Vercel Blob" in
 // docs/external-services.md.
@@ -430,6 +457,13 @@ const questions = [
           (<a href="#output-h" class="interactive link-underline">the chart</a> is
           further up).
         </p>
+        {
+          foundingTaken && (
+            <p data-referral data-line={referralLine}>
+              {referralPassage}
+            </p>
+          )
+        }
         <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
           <Detail label="Timing">
             <p>I'll offer you a call within a week of payment.</p>
@@ -496,6 +530,7 @@ const questions = [
           class="mt-3 flex flex-col gap-4"
           data-setup-form
           data-linkedin={linkedIn}
+          data-introducers={JSON.stringify(introducers)}
         >
           <input
             type="hidden"
@@ -508,6 +543,7 @@ const questions = [
             value="Cloud box setup enquiry via danhopwood.com"
           />
           <input type="hidden" name="from_name" value="danhopwood.com" />
+          <input type="hidden" name="introducer" value="" />
           <input
             type="checkbox"
             name="botcheck"
@@ -538,6 +574,12 @@ const questions = [
             rows={4}
             placeholder="e.g. 4 repos, Linear and Slack connectors, agents that review PRs while I'm away"
             required
+          />
+          <Field
+            id="setup-who-sent-you"
+            name="who_sent_you"
+            label="Who introduced you (optional)"
+            autocomplete="off"
           />
           <div class="flex flex-col items-start gap-2">
             <Button type="submit">Request setup</Button>
@@ -633,7 +675,53 @@ const questions = [
     });
   }
 
+  // The `ref` the visitor arrived with, kept for the visit in memory and never
+  // in browser storage – see "Browser storage can throw" in
+  // docs/patterns/client-scripts.md
+  let introducerRef = "";
+
+  function initIntroducer() {
+    const form = document.querySelector<HTMLFormElement>(
+      "form[data-setup-form]"
+    );
+    const input = form?.querySelector<HTMLInputElement>(
+      "input[name=introducer]"
+    );
+    if (!form || !input || input.dataset.initialized) return;
+    input.dataset.initialized = "true";
+
+    const ref = new URLSearchParams(location.search).get("ref")?.toLowerCase();
+    if (ref && /^[a-z0-9-]{1,32}$/.test(ref)) introducerRef = ref;
+    if (!introducerRef) return;
+
+    // The default value, so the reset after an inline success keeps it
+    input.defaultValue = introducerRef;
+
+    // Only a listed introducer changes what the page shows. Text from the URL
+    // reaches nothing but the hidden input
+    const introducers: { ref: string; name: string }[] = JSON.parse(
+      form.dataset.introducers!
+    );
+    const introducer = introducers.find(({ ref }) => ref === introducerRef);
+    if (!introducer) return;
+
+    const field = form
+      .querySelector("[name=who_sent_you]")
+      ?.closest<HTMLElement>("div");
+    if (field) field.hidden = true;
+
+    const slot = document.querySelector<HTMLElement>("[data-referral]");
+    if (slot) {
+      slot.textContent = slot.dataset.line!.replace(
+        "{name}",
+        () => introducer.name
+      );
+    }
+  }
+
   // See "Client scripts and View Transitions" in docs/patterns/client-scripts.md
   document.addEventListener("astro:page-load", initSetupForm);
+  document.addEventListener("astro:page-load", initIntroducer);
   initSetupForm();
+  initIntroducer();
 </script>
