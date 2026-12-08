@@ -43,7 +43,7 @@ Each part covers a case the others miss. The module-run call binds the page's no
 
 **Solution:** put every read and every write in a `try`/`catch`. A failed read counts as nothing stored, and a failed write is dropped, so the page behaves as it would for a first-time visitor. `src/scripts/theme.ts` is the worked example (`readStoredTheme()`, and the write in `setPreference()`). The inline pre-paint script in `Layout.astro` can't import, so it guards its own read. Test with all cookies blocked, as the blocked-storage bullet in `docs/patterns/browser-testing.md` describes.
 
-**When to use:** any client script that reads or writes browser storage. First check that the state needs to outlive the page at all. The site writes no storage that isn't strictly necessary for what the visitor asked for (attribution, tracking), so the `ref` on `/cloud-box-setup` is held in memory, in a module-level variable that lasts the visit.
+**When to use:** any client script that reads or writes browser storage. First check that the state needs to outlive the page at all. The site writes no storage that isn't strictly necessary for what the visitor asked for, which rules out storage for attribution or tracking. The `ref` on `/cloud-box-setup` is therefore held in memory, in a module-level variable that lasts until the next full page load.
 
 ## Disabling a focused button drops focus
 

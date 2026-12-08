@@ -21,6 +21,7 @@ import { Image } from "astro:assets";
 import { SITE } from "@/config";
 import { SOCIALS } from "@/constants";
 import { TESTIMONIALS } from "@/data/cloud-box-testimonials";
+import { INTRODUCER_REF } from "@/scripts/introducer-ref";
 import walkthroughPoster from "@/assets/images/cloud-box/walkthrough-poster.jpg";
 import pickerToday from "@/assets/images/cloud-box/picker-today.png";
 import pickerAfter from "@/assets/images/cloud-box/picker-after.png";
@@ -57,10 +58,24 @@ type Introducer = {
 
 const introducers: Introducer[] = [];
 
+// A row the page's script could never match fails the build. Its link would
+// show the passage in place of the line, and nothing would report it
+for (const { ref } of introducers) {
+  if (!INTRODUCER_REF.test(ref)) {
+    throw new Error(`Introducer ref "${ref}" must match ${INTRODUCER_REF}`);
+  }
+}
+
 // What an introduced buyer pays, and what the introducer gets
 const referral = { price: "£850", reward: "£50" };
 
-const pounds = (price: string) => Number(price.replace("£", ""));
+// Fails the build on a price it can't read, which would otherwise put "£NaN"
+// in the referral copy
+const pounds = (price: string) => {
+  const amount = Number(price.replace(/[£,]/g, ""));
+  if (Number.isNaN(amount)) throw new Error(`No amount in price "${price}"`);
+  return amount;
+};
 const regularPrice = places.find(({ status }) => !status)!.price;
 const saving = `£${pounds(regularPrice) - pounds(referral.price)}`;
 
@@ -602,6 +617,8 @@ const questions = [
 </Layout>
 
 <script>
+  import { INTRODUCER_REF } from "@/scripts/introducer-ref";
+
   const SUCCESS_LINE =
     "Thanks, that's with me. I'll reply by email, and nothing's booked until I send the invoice.";
 
@@ -649,8 +666,6 @@ const questions = [
     if (!form || form.dataset.initialized) return;
     form.dataset.initialized = "true";
 
-    applyIntroducer(form);
-
     const button = form.querySelector<HTMLButtonElement>(
       "button[type=submit]"
     )!;
@@ -675,16 +690,20 @@ const questions = [
       // docs/patterns/client-scripts.md
       button.focus();
     });
+
+    // After the submit listener, so a throw here can't leave the form on its
+    // native POST
+    applyIntroducer(form);
   }
 
-  // The `ref` the visitor arrived with, kept for the visit in memory and never
-  // in browser storage – see "Browser storage can throw" in
-  // docs/patterns/client-scripts.md
+  // The `ref` the visitor arrived with, kept in memory until the next full
+  // page load and never in browser storage – see "Browser storage can throw"
+  // in docs/patterns/client-scripts.md
   let introducerRef = "";
 
   function applyIntroducer(form: HTMLFormElement) {
     const ref = new URLSearchParams(location.search).get("ref")?.toLowerCase();
-    if (ref && /^[a-z0-9-]{1,32}$/.test(ref)) introducerRef = ref;
+    if (ref && INTRODUCER_REF.test(ref)) introducerRef = ref;
     if (!introducerRef) return;
 
     // The default value, so the reset after an inline success keeps it
@@ -700,14 +719,20 @@ const questions = [
     const introducer = introducers.find(row => row.ref === introducerRef);
     if (!introducer) return;
 
-    form
-      .querySelector("[name=who_sent_you]")!
-      .closest<HTMLElement>("div")!.hidden = true;
+    // Disabled as well as hidden, so the form can't send a second name the
+    // visitor can't see
+    const who = form.querySelector<HTMLInputElement>("[name=who_sent_you]")!;
+    who.disabled = true;
+    who.closest<HTMLElement>("div")!.hidden = true;
 
     // Absent while a founding place is Open or Held
     const slot = document.querySelector<HTMLElement>("[data-referral]");
     if (slot) {
-      slot.textContent = slot.dataset.line!.replace("{name}", introducer.name);
+      // A function, so a `$` in a name isn't read as a replacement pattern
+      slot.textContent = slot.dataset.line!.replace(
+        "{name}",
+        () => introducer.name
+      );
     }
   }
 
