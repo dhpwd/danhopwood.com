@@ -270,7 +270,9 @@ The struck price, for a visitor on an introducer's link, answers the visitor's s
 
 ## Small details are a closed set
 
-The site carries six small details that answer the visitor. The first five are for the whole site rather than per page, and the sixth is limited to one line on one page. The set is closed. Later work adds a detail only by replacing a member, with an entry here. How the last four are built is in `docs/patterns/small-details.md`.
+The site carries six small details that answer the visitor. The first five are for the whole site rather than per page, and they are a closed set: later work adds a site-wide detail only by replacing one of them, with an entry here.
+
+Each detail after the fifth answers a small moment of the visitor's own on one page. Where a page gives a visitor such a moment, such as a price they qualify for or a sign their link worked, the work treats it as a chance to delight, within the site's calm, precise design. The touch is limited to that moment, borrows its motion and colour from the details above rather than adding its own, drops its motion under reduced motion and joins this list with an entry here. The struck price is the first. How the last four are built is in `docs/patterns/small-details.md`.
 
 1. Selected text, search matches and the phone's tap flash share the accent tint
 2. A post's image opens at full size on a click, a tap, Enter or Space. Rejected: a link to the image file, which leaves the site, and a sideways-scrolling figure, which loses the overview
@@ -283,6 +285,7 @@ The reading progress bar, the theme toggle's icon morph and the copy button's "C
 
 Rejected:
 
+- A touch at a visitor's moment joining only by replacing a site-wide detail, which trades a detail every page carries for one line on one page
 - Titles of posts the visitor has read resting in grey (`:visited`). The author sees every title grey in their own browser
 - Every rule in the column drawing, which draws five lines in a row at the end of a post
 - A line that thickens under the pointer. The line keeps one height in every state
