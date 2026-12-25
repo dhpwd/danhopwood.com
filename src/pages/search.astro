@@ -204,7 +204,8 @@ import { SITE } from "@/config";
     if (!pageFindSearch) return;
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get("q")?.trim()) holdUntilLoaded(pageFindSearch);
+    const query = params.get("q");
+    if (query?.trim()) holdUntilLoaded(pageFindSearch);
 
     const onIdle = window.requestIdleCallback || (cb => setTimeout(cb, 1));
 
@@ -259,7 +260,6 @@ import { SITE } from "@/config";
         },
       });
 
-      const query = params.get("q");
       if (query?.trim()) {
         restoreWhenLoaded(pageFindSearch);
         search.triggerSearch(query);
@@ -450,11 +450,12 @@ import { SITE } from "@/config";
   #pagefind-search[data-loading]
     .pagefind-ui__result:has(.pagefind-ui__loading)
     ~ .pagefind-ui__result {
-    animation: search-hold 5s step-end;
+    animation: search-hold 5s;
   }
 
   @keyframes search-hold {
-    from {
+    from,
+    to {
       visibility: hidden;
     }
   }
