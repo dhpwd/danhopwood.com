@@ -114,6 +114,17 @@ Selected text, Pagefind's search matches and the phone tap flash share one tint,
 
 Rejected: a solid accent selection. With `bg-accent/75` and `text-background` it measured 4.07:1 in light theme and 4.34:1 in dark, under AA, and reads as an error highlight.
 
+## A search from the URL shows one loading row
+
+While `/search?q=…` loads its first results, the page shows the count, the results that have arrived in order and one grey row. The footer, "Load more results" and every result after that row stay hidden until the first results have loaded, for 5s at most, so nothing on screen moves. If a result fails to load, the ones after it wait out the 5s. A search typed into the field keeps Pagefind's own five loading rows, with the footer showing. `search.astro` builds it.
+
+Rejected:
+
+- Five grey rows with only the footer hidden. Each row is replaced by a taller result, which is most of the shift
+- A fixed height for a loading row, since results run from 149 to 273px tall at 1440
+- Starting the footer below the screen while results load, which adds a shift to a search with one result or none
+- Keeping the footer off the first screen on every visit, which changes `/search` with no query
+
 ## Code blocks keep the vitesse themes
 
 `vitesse-light` and `vitesse-dark`, set in `astro.config.ts`. On the warm dark ground, `vitesse-dark`'s `#121212` reads as an inset well.
