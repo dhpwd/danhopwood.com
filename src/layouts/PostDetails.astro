@@ -13,6 +13,7 @@ import LedgerRow from "@/components/LedgerRow.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import { calculateReadingTime } from "@/utils/readingTime";
+import { postTransitionName } from "@/utils/transitionNames";
 import { SITE } from "@/config";
 
 type Props = {
@@ -93,7 +94,7 @@ const nextPost =
       />
       <h1
         data-pagefind-body
-        transition:name={slugifyStr(title.replaceAll(".", "-"))}
+        transition:name={postTransitionName(post.id)}
         class="title-page text-foreground"
       >
         {title}

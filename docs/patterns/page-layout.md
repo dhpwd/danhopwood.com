@@ -17,6 +17,26 @@ Anti-patterns:
 
 **When to use:** any new page or layout.
 
+## View-transition names
+
+**Problem:** a title morphs between two pages only when both ends compute the same `view-transition-name`. When they differ, the morph stops and nothing reports it: lint, the typecheck and the build all pass. When two elements on one page share a name, Chrome aborts the whole transition (`InvalidStateError`).
+
+**Solution:** `src/utils/transitionNames.ts` holds one function per kind of thing named, each with its own prefix, and both ends pass its result to `transition:name`.
+
+- `postTransitionName(id)` names a post's title, in `Card.astro` and `PostDetails.astro`. It takes the post's collection `id`, which is unique, so two posts with similar titles can't share a name
+- `tagTransitionName(tag)` takes a tag's slug. It names the links in `Tag.astro`, and the tag page passes it to `Main.astro` as `titleTransition`
+
+A new kind of thing gets its own function and prefix there.
+
+`Card.astro` also sets `transition:animate="initial"`, so Astro writes only the name rule into the head (about 130 bytes a card) and the browser's own cross-fade runs on Back. Without it, each card adds Astro's `fade` (about 2.4KB of CSS) and its Back animation changes. Tag links keep Astro's `fade`.
+
+Anti-patterns:
+
+- A name written at the call site, which can drift from its other end
+- `viewTransitionName` in a `style` prop. Astro escapes a `transition:name` but not a `style`, so a name holding `'`, `:` or `"` is invalid there and computes to `none`
+
+**When to use:** naming any element for a view transition.
+
 ## The ledger
 
 **Problem:** the site has many labelled lists – the homepage's rows, the post lists, the archive's months, the rows after a post. Set as sections under full-width label headings, each list's text runs the full column, and each page ends up styling its list its own way.
