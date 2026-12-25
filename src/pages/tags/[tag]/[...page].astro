@@ -9,6 +9,7 @@ import Card from "@/components/Card.astro";
 import Pagination from "@/components/Pagination.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import getPostsByTag from "@/utils/getPostsByTag";
+import { tagTransitionName } from "@/utils/transitionNames";
 import { SITE } from "@/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
@@ -35,7 +36,7 @@ const { page, tagName } = Astro.props;
   <Header />
   <Main
     pageTitle={tagName}
-    titleTransition={tag}
+    titleTransition={tagTransitionName(tag)}
     eyebrow={`Tag · ${page.total} ${page.total === 1 ? "post" : "posts"}`}
   >
     <ul class="flex flex-col gap-8">

@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { slugifyStr } from "@/utils/slugify";
 import { getPath } from "@/utils/getPath";
 import { calculateReadingTime } from "@/utils/readingTime";
+import { postTransitionName } from "@/utils/transitionNames";
 import Datetime from "./Datetime.astro";
 
 type Props = {
@@ -34,7 +34,7 @@ const readingTime = body ? calculateReadingTime(body) : undefined;
     >
       <Heading
         class="title-item"
-        transition:name={slugifyStr(title.replaceAll(".", "-"))}
+        transition:name={postTransitionName(id)}
         transition:animate="initial"
       >
         <span class="title-underline">{title}</span>
