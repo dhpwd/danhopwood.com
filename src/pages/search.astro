@@ -11,6 +11,12 @@ import { SITE } from "@/config";
   <Header />
   <Main pageTitle="Search">
     <div id="pagefind-search"></div>
+    <script is:inline>
+      // Before the first paint – see "A script that runs before the first
+      // paint" in docs/patterns/client-scripts.md.
+      if (new URLSearchParams(location.search).get("q")?.trim())
+        document.currentScript.previousElementSibling.dataset.loading = "";
+    </script>
   </Main>
   <Footer />
 </Layout>
@@ -71,6 +77,28 @@ import { SITE } from "@/config";
     observer = new MutationObserver(check);
     observer.observe(root, { childList: true, subtree: true });
   }
+
+  // While data-loading is on the root, the styles below hide what the
+  // arriving results would push down, so nothing on screen moves.
+  function holdUntilLoaded(root: HTMLElement) {
+    root.dataset.loading = "";
+    const loaded = new MutationObserver(() => {
+      if (
+        !root.querySelector(".pagefind-ui__results") ||
+        root.querySelector(".pagefind-ui__loading")
+      )
+        return;
+      delete root.dataset.loading;
+      loaded.disconnect();
+    });
+    loaded.observe(root, { childList: true, subtree: true });
+  }
+
+  // A result that never loads would otherwise leave the hold on, and hide
+  // what "Load more results" adds.
+  document.addEventListener("animationend", ({ animationName }) => {
+    if (animationName === "search-hold") live?.removeAttribute("data-loading");
+  });
 
   // A visitor who scrolls or acts before the results load keeps their place.
   for (const type of ["wheel", "touchstart", "keydown", "pointerdown"])
@@ -176,6 +204,7 @@ import { SITE } from "@/config";
     if (!pageFindSearch) return;
 
     const params = new URLSearchParams(window.location.search);
+    if (params.get("q")?.trim()) holdUntilLoaded(pageFindSearch);
 
     const onIdle = window.requestIdleCallback || (cb => setTimeout(cb, 1));
 
@@ -257,6 +286,7 @@ import { SITE } from "@/config";
       // then Forward would otherwise reach without a live root – see
       // "Client scripts and View Transitions" in docs/patterns/client-scripts.md.
       function clearQuery() {
+        pageFindSearch?.removeAttribute("data-loading");
         params.delete("q");
         const rest = params.toString();
         replaceEntry(
@@ -411,5 +441,21 @@ import { SITE } from "@/config";
   #pagefind-search .pagefind-ui__result-excerpt {
     font-size: var(--text-small);
     line-height: 1.55;
+  }
+
+  /* An animation rather than a plain visibility, so everything shows after 5s
+     even if the search never answers. */
+  body:has(#pagefind-search[data-loading]) > footer,
+  #pagefind-search[data-loading] .pagefind-ui__button,
+  #pagefind-search[data-loading]
+    .pagefind-ui__result:has(.pagefind-ui__loading)
+    ~ .pagefind-ui__result {
+    animation: search-hold 5s step-end;
+  }
+
+  @keyframes search-hold {
+    from {
+      visibility: hidden;
+    }
   }
 </style>
