@@ -95,4 +95,4 @@ Where a state must not carry the copy even as a template, render the template on
 - Reserving empty space for the content, which every visitor without it then sees
 - An inline script for work that can wait for the bundle. It loses TypeScript, imports and deduplication
 
-**When to use:** content only some visitors get, placed above content every visitor gets, where the script can decide from the URL or storage alone.
+**When to use:** content only some visitors get, placed above content every visitor gets, or a state the page must carry before it paints, where the script can decide from the URL or storage alone.

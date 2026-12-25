@@ -79,8 +79,20 @@ import { SITE } from "@/config";
   }
 
   // While data-loading is on the root, the styles below hide what the
-  // arriving results would push down, so nothing on screen moves.
+  // arriving results would push down, so nothing on screen moves. It hides
+  // them for 5s at most.
   function holdUntilLoaded(root: HTMLElement) {
+    // A footer already showing means the inline script's 5s ran out before
+    // this script arrived, so don't start another.
+    const footer = document.querySelector("body > footer");
+    if (
+      "loading" in root.dataset &&
+      footer &&
+      getComputedStyle(footer).visibility === "visible"
+    ) {
+      delete root.dataset.loading;
+      return;
+    }
     root.dataset.loading = "";
     const loaded = new MutationObserver(() => {
       if (
@@ -95,9 +107,13 @@ import { SITE } from "@/config";
   }
 
   // A result that never loads would otherwise leave the hold on, and hide
-  // what "Load more results" adds.
+  // what "Load more results" adds. It writes no history, so it doesn't go
+  // through live, which can be null on a page still in use.
   document.addEventListener("animationend", ({ animationName }) => {
-    if (animationName === "search-hold") live?.removeAttribute("data-loading");
+    if (animationName === "search-hold")
+      document
+        .querySelector("#pagefind-search")
+        ?.removeAttribute("data-loading");
   });
 
   // A visitor who scrolls or acts before the results load keeps their place.
@@ -444,7 +460,8 @@ import { SITE } from "@/config";
   }
 
   /* An animation rather than a plain visibility, so everything shows after 5s
-     even if the search never answers. */
+     even if the search never answers. The keyframes name both ends: with from
+     alone, Chromium recalculates styles on every frame while it runs. */
   body:has(#pagefind-search[data-loading]) > footer,
   #pagefind-search[data-loading] .pagefind-ui__button,
   #pagefind-search[data-loading]
