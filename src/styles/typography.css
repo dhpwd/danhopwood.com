@@ -158,11 +158,6 @@
       @apply wrap-anywhere whitespace-pre-wrap;
     }
 
-    /* Set by transformerListLines. The hang is the width of "- ". */
-    pre[data-language="markdown"] .list-line {
-      @apply inline-block w-full pl-[2ch] -indent-[2ch];
-    }
-
     blockquote {
       @apply border-s-accent/80 wrap-break-word opacity-80;
     }
@@ -240,6 +235,10 @@
     }
     .line.highlighted {
       @apply inline-block w-full bg-slate-400/20;
+    }
+    /* A bullet in a wrapped file. The hang is the width of "- ". */
+    .list-line {
+      @apply inline-block w-full pl-[2ch] -indent-[2ch];
     }
     .highlighted-word {
       @apply rounded-sm border border-border px-0.5 py-px;

@@ -4,11 +4,11 @@
 
 **Problem:** Astro persists content collection data in `node_modules/.astro/data-store.json`, which survives clearing `.astro/`. Deleting or renaming a post doesn't leave a stale route: on every sync the glob loader drops each stored entry whose file it no longer finds, so the store keeps nothing for a file that's gone.
 
-What goes stale is rendered HTML. The store holds each post's rendered HTML, and Astro renders a post again only when its file, the content config or the Astro config changes. The Astro config's digest serialises a plugin as `null`, so an edit inside a markdown plugin changes none of them, and every unchanged post keeps the HTML the old plugin made. Adding or removing a plugin does change the digest. Vercel restores `node_modules` from its build cache, so a deploy keeps that HTML too.
+What goes stale is rendered HTML. The store holds each post's rendered HTML, and Astro renders a post again only when its file, the content config or the Astro config changes. The Astro config's digest serialises a plugin as `null`, so an edit inside a markdown plugin or a Shiki transformer changes none of them, and every unchanged post keeps the HTML the old one made. Adding or removing a plugin does change the digest. Vercel restores `node_modules` from its build cache, so a deploy keeps that HTML too.
 
 **Solution:** delete `node_modules/.astro/data-store.json` (and `node_modules/.astro/assets/` if images are stale too), then rebuild. On Vercel, redeploy without the build cache.
 
-**When to use:** after editing a markdown plugin in `src/utils/`, or when a built post's HTML doesn't match its source.
+**When to use:** after editing a markdown plugin or a Shiki transformer in `src/utils/`, or when a built post's HTML doesn't match its source.
 
 ## Reading posts in a route
 

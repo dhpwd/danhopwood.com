@@ -22,6 +22,7 @@ The homepage opens on one first screen – the headline, the portrait, the newsl
 ## Conventions
 
 - Internal links carry no trailing slash, anchors included – see `docs/patterns/urls.md`
+- Fence a file the reader copies as `markdown`, so it wraps, and a command or a file tree as `bash` or with no language – see "Code blocks" in `docs/patterns/post-page.md`
 - Post images go in `src/assets/images/` and render through `<Image />` – see `docs/patterns/images.md`
 - An italic line directly under an image, with no blank line between them, becomes its caption – see `docs/patterns/images.md`
 - Reading time is computed from the raw markdown at build time by `src/utils/readingTime.ts`. There is nothing to set

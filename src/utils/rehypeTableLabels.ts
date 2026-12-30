@@ -5,7 +5,7 @@ import { visit } from "unist-util-visit";
  * and each cell after the first carries its column heading as a label.
  *
  * Sets `data-label` on every body cell from the heading above it, which the
- * table rules in src/styles/typography.css print through `attr()`. Sets the
+ * `table-stacked` utility in src/styles/global.css prints through `attr()`. Sets the
  * ARIA table roles as well, because a browser drops a table's semantics once
  * its rows and cells are `display: block`. See "Tables" in
  * docs/patterns/post-page.md.

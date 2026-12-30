@@ -36,7 +36,7 @@ The column count sets the width at which that happens. `typography.css` applies 
 
 The wrapping is CSS alone, so the text Copy writes (the `code` element's `innerText`) has no line break the source lacks. After a change here, compare that text for every block with the previous build's.
 
-**When to use:** adding a code block to a post, or changing how one wraps. Fence a file the reader copies as `markdown`, and a command or a file tree as `bash` or with no language.
+**When to use:** adding a code block to a post, or changing how one wraps.
 
 ## Figures
 
