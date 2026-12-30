@@ -22,9 +22,11 @@ const {
   type = "text",
   rows,
   autocomplete,
-  placeholder,
+  placeholder: typedPlaceholder,
   required = false,
 } = Astro.props;
+
+const placeholder = typedPlaceholder && smartQuotes(typedPlaceholder);
 ---
 
 <div class="flex flex-col gap-1.5">
@@ -35,7 +37,7 @@ const {
         {id}
         {name}
         {rows}
-        placeholder={placeholder && smartQuotes(placeholder)}
+        {placeholder}
         {required}
         class="w-full field"
       />
@@ -45,7 +47,7 @@ const {
         {type}
         {name}
         {autocomplete}
-        placeholder={placeholder && smartQuotes(placeholder)}
+        {placeholder}
         {required}
         class="w-full field"
       />

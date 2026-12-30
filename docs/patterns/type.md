@@ -45,13 +45,13 @@ Pagefind's results take their type from four flat `#pagefind-search …` rules i
 
 **Solution:** type every quote and apostrophe straight, in a component as in a post. `src/middleware.ts` passes each page's HTML through `curlPageQuotes()` (`src/utils/curlPageQuotes.ts`), which replaces the quote characters in the text of `<body>`, `<template>` contents included, and moves no other byte. It is Astro middleware, so it runs once per page in the build and on each request in `pnpm dev`, and never on the live site. The Markdown twins and Pagefind read the built HTML, so they get the curled text.
 
-`smartQuotes()` decides which way each quote curls from the character before it, so text is read a line at a time. A line runs across inline elements (`a`, `strong`, `span`, `code`: the `INLINE` list) and ends at any other. An apostrophe straight after a link then reads the link's last letter and closes.
+`smartQuotes()` decides which way each quote curls from the character before it, so the page's text is read as lines. A line runs across inline elements (`a`, `strong`, `span`, `code`: the `INLINE` list) and breaks at any other. An apostrophe straight after a link then reads the link's last letter and closes.
 
 Left as typed:
 
 - The text of `code`, `pre`, `kbd`, `samp`, `script`, `style`, `textarea` and `option`, which a reader copies, a form sends or a browser runs
 - Everything in `<head>`: the title, meta tags and JSON-LD. A post's title and description are already curly there, because the content schema curls them for the feeds, share cards and `llms.txt`, which never pass through the middleware – see `docs/content-conventions.md`
-- Every attribute, `alt` and `aria-label` included. The exception is a field's placeholder, the one attribute a visitor sees, which `Field.astro` passes through `smartQuotes()`
+- Every attribute, `alt` and `aria-label` included. One a visitor sees is curled where it is set: `Field.astro` passes a field's placeholder through `smartQuotes()`, and the `data-label` a table cell shows on a phone comes from a heading Markdown has already curled
 
 **A string a script shows is typed curly**, since the middleware leaves scripts alone. The setup form's two result lines in `cloud-box-setup.astro` are typed this way.
 

@@ -7,7 +7,7 @@ import Diagram from "./Diagram.astro";
 import { bracket, left, over, under } from "./paths";
 
 const summary =
-  "Diagram: Dan at the top, answering one ranked queue from his phone or laptop. Below him, on one always-on cloud server, Clara the chief of staff. Below her, four PM agents called Ben (platform, website, outbound, delivery) and Sam the deals agent, with Sam handing customer requests to the delivery PM. The PMs start one worker per ticket: write the spec, build and review, run, deliver. At the bottom, calls that can be undone are made by the agents, and calls that can’t go up to Dan.";
+  "Diagram: Dan at the top, answering one ranked queue from his phone or laptop. Below him, on one always-on cloud server, Clara the chief of staff. Below her, four PM agents called Ben (platform, website, outbound, delivery) and Sam the deals agent, with Sam handing customer requests to the delivery PM. The PMs start one worker per ticket: write the spec, build and review, run, deliver. At the bottom, calls that can be undone are made by the agents, and calls that can't go up to Dan.";
 
 const pms = [
   { area: "Platform", does: "Engine, SDK and production releases" },
@@ -32,14 +32,14 @@ const workers = [
     steps: [
       "Build and test it in its own copy of the code",
       "Reviewed by other agents, one from another vendor",
-      "The PM merges it. Dan’s go on anything a buyer sees",
+      "The PM merges it. Dan's go on anything a buyer sees",
     ],
   },
   {
     kind: "Ops",
     name: "Run",
     steps: [
-      "Carry out the ticket’s steps",
+      "Carry out the ticket's steps",
       "Write a receipt",
       "Next steps to the PM",
     ],
@@ -92,7 +92,7 @@ const endBottom = over(3.5, 4);
       <div class="dg-card dg-fill dan">
         <p class="dg-name dg-name-lg">Dan</p>
         <p>
-          Sets the week’s priorities and keeps the calls that can’t be undone.
+          Sets the week's priorities and keeps the calls that can't be undone.
           Reads one queue, not every agent.
         </p>
         <ul class="devices">
@@ -196,7 +196,7 @@ const endBottom = over(3.5, 4);
             <path class="end" d={join.ends}></path>
           </svg>
           <p class="note n1">
-            <strong>Each PM</strong> picks its area’s work, starts a worker per ticket
+            <strong>Each PM</strong> picks its area's work, starts a worker per ticket
             and merges what passes its checks.
           </p>
           <i class="trunk" aria-hidden="true"></i>
@@ -246,7 +246,7 @@ const endBottom = over(3.5, 4);
           a decision comment. When it could go either way, take the faster route.
         </p>
         <p class="dg-card dg-fill">
-          <strong>Calls that can’t be undone</strong>
+          <strong>Calls that can't be undone</strong>
           Spend, pricing, contracts and anything that reaches a customer go up to
           Dan, whoever raises them.
         </p>
