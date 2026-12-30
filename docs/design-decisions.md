@@ -159,7 +159,7 @@ Ten takes the first page of `/posts` past the posts the homepage already shows, 
 
 Rejected:
 
-- Four a page, the theme's default, which fills the first page of `/posts` with posts the homepage already shows
+- Four a page, the theme's default, which only repeats the homepage's posts
 - Every post on one page, which nearly repeats the archive
 
 ## Every title block is a mono accent line, then the title
