@@ -58,6 +58,26 @@
     },
     { "handle": "filesystem" },
     {
+      "src": "^/posts/\\d+/?$",
+      "headers": { "Location": "/posts" },
+      "status": 307
+    },
+    {
+      "src": "^/posts/\\d+\\.md$",
+      "headers": { "Location": "/posts.md" },
+      "status": 307
+    },
+    {
+      "src": "^/tags/([^/]+)/\\d+/?$",
+      "headers": { "Location": "/tags/$1" },
+      "status": 307
+    },
+    {
+      "src": "^/tags/([^/]+)/\\d+\\.md$",
+      "headers": { "Location": "/tags/$1.md" },
+      "status": 307
+    },
+    {
       "src": "^/.*$",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
       "status": 404,

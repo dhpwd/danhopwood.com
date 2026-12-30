@@ -153,6 +153,15 @@ Rejected:
 - Restyling each page's list on its own
 - The date under the title
 
+## The Posts and tag pages show ten posts a page
+
+Ten takes the first page of `/posts` past the posts the homepage already shows, so a reader who follows "All posts" finds more to read there. The homepage's own list stays at four.
+
+Rejected:
+
+- Four a page, the theme's default, which fills the first page of `/posts` with posts the homepage already shows
+- Every post on one page, which nearly repeats the archive
+
 ## Every title block is a mono accent line, then the title
 
 On a list page the line holds its count or label ("n posts", "Tag · n posts", "n tags", "404"), and on a post its date. Counts are data and labels, so they need no copy. The homepage's line is its tagline. There is no breadcrumb and no stock description line under the title.

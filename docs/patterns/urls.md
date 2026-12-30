@@ -10,6 +10,11 @@
 
 **Renamed slugs:** the legacy redirects are `routes` entries placed first in `vercel.json`. A renamed post gets a 308 from its old path, with or without its trailing slash, and a second from its old `.md` twin, `/posts/<old>.md` to `/posts/<new>.md`, since the `link` header advertises twins. The `writing-loops` redirect predates the twins, so it has no `.md` route. A new renamed-slug redirect goes there too, never under a top-level `redirects` key. Beside `routes`, `vercel build` compiles `redirects` after `{ "handle": "filesystem" }` and the Markdown 404, so an agent asking for Markdown at the old URL would get the 404 – see "Agents asking for Markdown" in `docs/patterns/machine-readability.md`.
 
+**Retired page numbers:** the last numbered pages of `/posts` or a tag stop being built when the list comes to need fewer pages, as when `SITE.postPerPage` goes up. Four `routes` entries send any such number to its list's first page: `/posts/<n>` to `/posts`, `/tags/<tag>/<n>` to `/tags/<tag>`, and each one's `.md` twin to the first page's twin. They match every number, so another change of page size needs no new route. They differ from the renamed-slug redirects in two ways:
+
+- **307, not 308.** A retired number is a real page again once the list has grown enough, and browsers keep a 308. A renamed slug's old path never comes back
+- **Directly after `{ "handle": "filesystem" }`, not first.** Their patterns match the numbered pages that exist too, so the filesystem check goes ahead of them and a built page answers before the redirect does. They stay above the Markdown 404, which would otherwise answer an agent asking for Markdown
+
 **Writer convention:** omit trailing slashes on internal `/posts/...` links in markdown, anchors included – `/posts/slug#heading`, not `/posts/slug/#heading`. A client-side visit through a redirect loses its `#fragment`: the router follows the redirect with `fetch`, whose `Response.url` has none, so the page opens at the top. An internal link therefore never relies on the trailing-slash 308. Pagefind's index gives its links a trailing slash (`/posts/<slug>/`, from `posts/<slug>/index.html`), so `processResult` in `search.astro` strips it.
 
 **When to use:** adding routes, changing route config or writing internal links.
