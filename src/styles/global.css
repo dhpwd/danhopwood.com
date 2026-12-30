@@ -4,6 +4,7 @@
 /* Build-time code and docs that name classes, so they add no CSS – see
    "Class names in build-time code reach the CSS" in
    docs/patterns/astro-build.md */
+@source not "../utils/itemContainers.ts";
 @source not "../utils/markdownTwins.ts";
 @source not "../../docs";
 

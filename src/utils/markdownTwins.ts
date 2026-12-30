@@ -11,6 +11,7 @@ import {
 } from "hast-util-to-mdast";
 import { gfmToMarkdown } from "mdast-util-gfm";
 import { toMarkdown, type Options } from "mdast-util-to-markdown";
+import { ITEM_CONTAINERS } from "./itemContainers";
 
 /**
  * Writes the Markdown twin of every page in the sitemap beside its built HTML
@@ -116,7 +117,7 @@ function pageToMarkdown(
   // A flex or grid item is its own box, so on the page its text never runs
   // on from the item before it (a tag's name and its count on /tags).
   for (const node of content)
-    for (const box of selectAll(".flex, .inline-flex, .grid, .ledger", node))
+    for (const box of selectAll(ITEM_CONTAINERS, node))
       box.children = box.children.flatMap((child, i) =>
         i === 0 ? [child] : [{ type: "text", value: " " }, child]
       );
