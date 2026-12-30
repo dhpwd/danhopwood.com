@@ -4,9 +4,10 @@ export const INTRODUCER_REF = /^[a-z0-9-]{1,32}$/;
 
 // An introducer's handle: their first and last name in kebab case (jane-doe).
 // Lower-case letters only, two or more parts joined by single hyphens, 32
-// characters at most. Only a `ref` that arrives in exactly this form changes
-// what the page shows. The site keeps no list of introducers: the name shown
-// is read from the handle – see "Web3Forms" in docs/external-services.md.
+// characters at most. Only a `ref` in this form, once lower-cased by the
+// script that reads it, changes what the page shows. The site keeps no list
+// of introducers: the name shown is read from the handle – see "Web3Forms" in
+// docs/external-services.md.
 // A last part of "newsletter" is not a name: it is the `ref` a Ghost
 // newsletter adds to the links in its emails.
 export const INTRODUCER_HANDLE =

@@ -645,18 +645,18 @@ const questions = [
     applyIntroducer(form);
   }
 
-  // The `ref` the visitor arrived with, as it arrived, kept in memory until
-  // the next full page load and never in browser storage – see "Browser
-  // storage can throw" in docs/patterns/client-scripts.md
+  // The `ref` the visitor arrived with, lower-cased, kept in memory until the
+  // next full page load and never in browser storage – see "Browser storage
+  // can throw" in docs/patterns/client-scripts.md
   let introducerRef = "";
 
   // A `ref` in the URL replaces the one held, and one the form can't carry
   // clears it
   function holdIntroducer(url: URL | Location) {
     const arrived = new URLSearchParams(url.search).get("ref");
-    if (arrived !== null) {
-      introducerRef = INTRODUCER_REF.test(arrived.toLowerCase()) ? arrived : "";
-    }
+    if (arrived === null) return;
+    const ref = arrived.toLowerCase();
+    introducerRef = INTRODUCER_REF.test(ref) ? ref : "";
   }
 
   // See "Text in a page's script is in the page's HTML" in
@@ -685,11 +685,11 @@ const questions = [
     // The default value, so the reset after an inline success keeps it
     form.querySelector<HTMLInputElement>(
       "input[name=introducer]"
-    )!.defaultValue = introducerRef.toLowerCase();
+    )!.defaultValue = introducerRef;
 
-    // Only a `ref` that arrived as an introducer's handle changes what the
-    // page shows, and the name shown is read from it. Any other `ref` reaches
-    // nothing but the hidden input
+    // Only a `ref` that is an introducer's handle changes what the page shows,
+    // and the name shown is read from it. Any other `ref` reaches nothing but
+    // the hidden input
     const shown = introducerName(introducerRef);
     if (!shown) return;
 
