@@ -50,7 +50,7 @@ The file is the `# ` title, the `SUMMARY` blockquote, `## When to use this site`
 - **`trailingSlash: false` stays.** Its 308 compiles ahead of every user route, so a slashed URL redirects before a Markdown route sees it
 - **`routes`, not `rewrites`.** `rewrites` compile after the filesystem check, so `index.html` would win on `/`
 - **Header rules are `routes` entries, not top-level `headers`**, which compile past the `handle`, where they never reach an existing page
-- **No Routing Middleware.** It adds a function call to every request its matcher takes, and outside Next.js its matcher takes paths only, so it can't be keyed on `Accept`
+- **No Routing Middleware.** It adds a function call to every request its matcher takes, and outside Next.js its matcher takes paths only, so it can't be keyed on `Accept`. `src/middleware.ts` is Astro middleware, which runs in the build and in `pnpm dev` only – see "Quotes are curled as the page is built" in `docs/patterns/type.md`
 - **No `Vary` on HTML responses.** Vercel's CDN already keys its cache on `Accept`, so human responses gain only the `link` header
 - **`noindex` only on `.md` URLs.** The rule matches the request path, so HTML pages, and Markdown negotiated at a page's own URL, never carry it. Search engines keep citing the HTML page
 - **`api/` is outside the page regex**, so `/api/subscribe` gets no alternate `link`
