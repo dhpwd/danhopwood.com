@@ -38,6 +38,16 @@ Alt text and caption do different jobs, so write both: alt describes the image f
 
 **When to use:** adding a screenshot to a post.
 
+## Crop a screenshot to its window
+
+**Problem:** a screenshot of a whole desktop gives part of the column to wallpaper, and the window's text shrinks to match. A window that takes 59% of the picture's width shows its text at about 7px at 1440.
+
+**Solution:** crop to the window's edges, inside its border and shadow, and fill what the window's rounded corners leave with the colour the window has beside them. Fill only the pixels that aren't window: a fill by radius can cut into a title-bar button or an icon near the corner. Keep the crop at least 1472px wide, twice the column, so it stays sharp on a high-density screen. In a picture of two windows, fill the strip between them the same way.
+
+Enlarge the four corners and the four edges beside the original to check the crop. At the size the page shows it, a cut icon, a line of text that loses its last few pixels or a sliver of wallpaper is easy to miss. Measure each capture on its own: windows in one set can sit a few pixels apart.
+
+**When to use:** adding a screenshot of an app's window to a post.
+
 ## Favicons
 
 **Problem:** satori resolves no CSS custom properties, so the favicon generator cannot read the brand tokens and carries its own copy of their values.

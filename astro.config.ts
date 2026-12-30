@@ -10,6 +10,7 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { transformerListLines } from "./src/utils/transformers/listLines";
 import { remarkFigureCaptions } from "./src/utils/remarkFigureCaptions";
 import { rehypeTableLabels } from "./src/utils/rehypeTableLabels";
 import { rehypeImageSizes } from "./src/utils/rehypeImageSizes";
@@ -53,6 +54,7 @@ export default defineConfig({
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
         transformerNotationDiff({ matchAlgorithm: "v3" }),
+        transformerListLines(),
       ],
     },
   },

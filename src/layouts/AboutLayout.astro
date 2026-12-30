@@ -1,10 +1,12 @@
 ---
 import type { MarkdownLayoutProps } from "astro";
+import { Image } from "astro:assets";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
+import avatar from "@/assets/images/avatar.jpeg";
 
 type Props = MarkdownLayoutProps<{ title: string }>;
 
@@ -14,8 +16,21 @@ const { frontmatter } = Astro.props;
 <Layout title={`${frontmatter.title} | ${SITE.title}`}>
   <Header />
   <main id="main-content" class="app-layout pt-9 sm:pt-14">
-    <section id="about" class="app-prose mb-28 max-w-app prose-img:border-0">
+    <!-- Why the portrait leaves the title's row at 48rem: "The title block" in
+    docs/patterns/page-layout.md -->
+    <div class="relative flex items-center justify-between gap-4">
       <h1 class="title-page">{frontmatter.title}</h1>
+      <Image
+        src={avatar}
+        alt="Dan Hopwood"
+        width={224}
+        height={224}
+        sizes="(min-width: 48rem) 112px, 64px"
+        loading="eager"
+        class="size-16 flex-none rounded-2xl ring-1 ring-border md:absolute md:top-2 md:right-0 md:size-28"
+      />
+    </div>
+    <section id="about" class="app-prose mb-28 max-w-app">
       <slot />
       <NewsletterSignup />
     </section>

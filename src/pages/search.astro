@@ -459,6 +459,15 @@ import { SITE } from "@/config";
     line-height: 1.55;
   }
 
+  /* A section match sits nearer its own excerpt than the one above it */
+  #pagefind-search .pagefind-ui__result-nested {
+    margin-top: 0.75rem;
+  }
+
+  #pagefind-search .pagefind-ui__result-nested .pagefind-ui__result-excerpt {
+    margin-top: 0;
+  }
+
   /* An animation rather than a plain visibility, so everything shows after 5s
      even if the search never answers. The keyframes name both ends: with from
      alone, Chromium recalculates styles on every frame while it runs. */

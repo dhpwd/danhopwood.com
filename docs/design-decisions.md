@@ -121,9 +121,17 @@ While `/search?q=…` loads its first results, the page shows the count, the res
 Rejected:
 
 - Five grey rows with only the footer hidden. Each row is replaced by a taller result, which is most of the shift
-- A fixed height for a loading row, since results run from 149 to 273px tall at 1440
+- A fixed height for a loading row, since the results of `/search?q=claude` run from 155 to 320px tall at 1440
 - Starting the footer below the screen while results load, which adds a shift to a search with one result or none
 - Keeping the footer off the first screen on every visit, which changes `/search` with no query
+
+## A file to copy wraps
+
+A code block that holds a file to copy, fenced as `markdown`, wraps at the block's width, and a bullet's wrapped lines hang under its text. The reader can then read all of it before copying, at any width. Every other block keeps scrolling sideways, since a command or a file tree breaks when it wraps.
+
+Known cost: height. The longest file on the site is 3343px tall at 390, where scrolling sideways it was 691px.
+
+Rejected: a height-capped block with its own scroll, which stops mid-sentence and hides how much is left.
 
 ## Code blocks keep the vitesse themes
 
@@ -142,6 +150,12 @@ Rejected: a type-led composition with the portrait as a byline and the boxed sig
 "Building Fidero entirely with AI agents" is the page's only `h1`, with the rest of the sentence directly under it, so the two read as one.
 
 Rejected: a visually hidden name as the `h1`, which leaves the page's largest line outside the heading outline.
+
+## The About page has the portrait beside its title and three bold leads
+
+The homepage's portrait sits at the right end of the title's row on a phone, and from 48rem as a larger tile in the margin beside the text. The lines that introduce the reading suggestions, the advisory work and the experience paragraph are bold, so each can be found on a skim.
+
+Rejected: the portrait alone, which leaves the experience paragraph hard to find.
 
 ## One layout for every labelled list: the ledger
 
@@ -227,9 +241,14 @@ Rejected: centring the image, which leaves a left-aligned caption overhanging it
 
 ## A table's rows become labelled blocks on a phone
 
-Below 640px each row is a block, and each cell after the first carries its column heading as a mono label. The labels are set at build, so they are there before any script runs.
+Below 640px each row of a table with three or more columns is a block, and each cell after the first carries its column heading as a mono label. The labels are set at build, so they are there before any script runs.
 
-Rejected: sideways scroll inside the table, which hides a prose table's first column.
+A table with two columns stays a table down to 352px, since a phone fits both columns side by side, and as blocks it repeats the same label in every row. Below that it takes the blocks too.
+
+Rejected:
+
+- Sideways scroll inside the table, which hides a prose table's first column
+- Blocks for a two-column table at every phone width, which make an eight-row table about 40% taller at 390
 
 ## The dark theme dims a post's images
 

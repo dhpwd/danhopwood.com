@@ -255,6 +255,42 @@ html[data-theme="dark"] {
   }
 }
 
+/* A table too narrow for its columns: each row is a block and each cell after
+   the first carries its column heading, which rehypeTableLabels.ts sets as
+   data-label – see "Tables" in docs/patterns/post-page.md */
+@utility table-stacked {
+  thead {
+    @apply sr-only;
+  }
+
+  tbody,
+  tr,
+  td {
+    @apply block;
+  }
+
+  tbody {
+    @apply border-t border-foreground/60;
+  }
+
+  tr {
+    @apply border-b border-border py-4;
+  }
+
+  td {
+    @apply border-0 p-0;
+  }
+
+  td + td {
+    @apply mt-3;
+  }
+
+  td + td[data-label]::before {
+    content: attr(data-label);
+    @apply mb-0.5 block label-caps text-foreground/75;
+  }
+}
+
 .active-nav {
   @apply text-accent underline decoration-2 underline-offset-8 hover:text-accent-strong active:text-accent-stronger;
 }
