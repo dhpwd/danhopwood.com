@@ -121,8 +121,11 @@
         @apply border-b border-border py-3 pr-5 pl-0 align-top last:pr-0;
       }
 
+      /* Unlike break-word, anywhere lets a column narrow past a long path or
+         URL, which would otherwise widen the table past a phone's screen */
+      a,
       code {
-        @apply break-all sm:break-normal;
+        @apply max-sm:wrap-anywhere;
       }
 
       /* A phone fits two columns side by side, but not three */

@@ -44,7 +44,7 @@ Alt text and caption do different jobs, so write both: alt describes the image f
 
 **Solution:** crop to the window's edges, inside its border and shadow, and fill what the window's rounded corners leave with the colour the window has beside them. Fill only the pixels that aren't window: a fill by radius can cut into a title-bar button or an icon near the corner. Keep the crop at least 1472px wide, twice the column, so it stays sharp on a high-density screen. In a picture of two windows, fill the strip between them the same way.
 
-Enlarge all four corners beside the original to check the crop. At the size the page shows it, a cut icon or a sliver of wallpaper is easy to miss.
+Enlarge the four corners and the four edges beside the original to check the crop. At the size the page shows it, a cut icon, a line of text that loses its last few pixels or a sliver of wallpaper is easy to miss. Measure each capture on its own: windows in one set can sit a few pixels apart.
 
 **When to use:** adding a screenshot of an app's window to a post.
 

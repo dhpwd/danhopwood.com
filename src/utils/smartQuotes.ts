@@ -4,8 +4,8 @@
  */
 export function smartQuotes(text: string): string {
   return text
-    .replace(/(^|[\s([–—/])"/g, "$1“")
+    .replace(/(^|[\s([–—])"/g, "$1“")
     .replace(/"/g, "”")
-    .replace(/(^|[\s([–—/“])'(?!\d\ds)/g, "$1‘")
+    .replace(/(^|[\s([–—“])'(?!\d\ds)/g, "$1‘")
     .replace(/'/g, "’");
 }

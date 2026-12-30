@@ -24,6 +24,8 @@ A list's text starts 1.625em in, with each marker inside the column, from the `l
 
 The column count sets the width at which that happens. `typography.css` applies `table-stacked` below 40rem to a table with a third column (`:has(:is(th, td):nth-child(3))`), and below 22rem to every table, so a two-column table stays a table on most phones. Both widths are in rem, so a reader whose browser default font size is larger gets the blocks sooner. The count is read in CSS rather than set as an attribute by `rehypeTableLabels.ts`, because an edit inside that plugin doesn't reach posts already in Astro's content store – see "Stale content from Astro's content store" in `docs/patterns/astro-build.md`.
 
+Below 40rem a link or inline code in any table can break anywhere (`wrap-anywhere`), so a long path or URL wraps inside its cell. With `wrap-break-word`, which both take elsewhere, it holds its column open and the page scrolls sideways.
+
 `src/utils/rehypeTableLabels.ts`, registered in `markdown.rehypePlugins`, sets that `data-label` on every body cell from the heading above it. It also sets the ARIA table roles (`table`, `rowgroup`, `row`, `columnheader`, `cell`) on every table element, because a browser drops a table's semantics once its rows and cells are `display: block`, and a screen reader then reads the cells without their rows and columns. Setting both at build means the labels are there before any script runs, and without JavaScript at all.
 
 **When to use:** changing the table styles, or writing a table into a post. A table needs a heading row for its cells to be labelled on a phone.

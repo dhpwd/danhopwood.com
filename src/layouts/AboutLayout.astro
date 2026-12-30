@@ -16,8 +16,8 @@ const { frontmatter } = Astro.props;
 <Layout title={`${frontmatter.title} | ${SITE.title}`}>
   <Header />
   <main id="main-content" class="app-layout pt-9 sm:pt-14">
-    <!-- The portrait shares the title's row until 48rem, where the margin
-    beside the text's measure is first wide enough to hold it -->
+    <!-- Why the portrait leaves the title's row at 48rem: "The title block" in
+    docs/patterns/page-layout.md -->
     <div class="relative flex items-center justify-between gap-4">
       <h1 class="title-page">{frontmatter.title}</h1>
       <Image
