@@ -1,6 +1,5 @@
 /**
- * Curls straight quotes in frontmatter text, which never reaches the smart
- * punctuation a post's body gets.
+ * Curls the straight quotes in plain text.
  *
  * A quote opens at the start, or after a space, a bracket or a dash. After a
  * slash it opens only before a word, since a quoted path can end in one:
