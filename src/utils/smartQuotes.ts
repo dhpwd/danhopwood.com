@@ -1,6 +1,7 @@
 /**
- * Curls straight quotes in frontmatter text, which never reaches the smart
- * punctuation a post's body gets.
+ * Curls the straight quotes in one line of text: a post's title and
+ * description, a field's placeholder, and each line of a built page, which
+ * `curlPageQuotes()` passes through it.
  *
  * A quote opens at the start, or after a space, a bracket or a dash. After a
  * slash it opens only before a word, since a quoted path can end in one:

@@ -1,4 +1,6 @@
 ---
+import { smartQuotes } from "@/utils/smartQuotes";
+
 // A labelled text field, or a textarea when `rows` is set. The field's own
 // styles are the `field` utility – see "Form fields" in
 // docs/patterns/form-fields.md
@@ -33,7 +35,7 @@ const {
         {id}
         {name}
         {rows}
-        {placeholder}
+        placeholder={placeholder && smartQuotes(placeholder)}
         {required}
         class="w-full field"
       />
@@ -43,7 +45,7 @@ const {
         {type}
         {name}
         {autocomplete}
-        {placeholder}
+        placeholder={placeholder && smartQuotes(placeholder)}
         {required}
         class="w-full field"
       />

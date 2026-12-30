@@ -39,6 +39,32 @@ Pagefind's results take their type from four flat `#pagefind-search …` rules i
 
 **When to use:** changing a type utility, the share cards' titles or the search page's type.
 
+## Quotes are curled as the page is built
+
+**Problem:** Astro's smart punctuation reaches Markdown only, so copy typed in a component keeps its straight quotes and reads as less carefully set than a post. Nothing in the build flags it.
+
+**Solution:** type every quote and apostrophe straight, in a component as in a post. `src/middleware.ts` passes each page's HTML through `curlPageQuotes()` (`src/utils/curlPageQuotes.ts`), which replaces the quote characters in the text of `<body>`, `<template>` contents included, and moves no other byte. It is Astro middleware, so it runs once per page in the build and on each request in `pnpm dev`, and never on the live site. The Markdown twins and Pagefind read the built HTML, so they get the curled text.
+
+`smartQuotes()` decides which way each quote curls from the character before it, so text is read a line at a time. A line runs across inline elements (`a`, `strong`, `span`, `code`: the `INLINE` list) and ends at any other. An apostrophe straight after a link then reads the link's last letter and closes.
+
+Left as typed:
+
+- The text of `code`, `pre`, `kbd`, `samp`, `script`, `style`, `textarea` and `option`, which a reader copies, a form sends or a browser runs
+- Everything in `<head>`: the title, meta tags and JSON-LD. A post's title and description are already curly there, because the content schema curls them for the feeds, share cards and `llms.txt`, which never pass through the middleware – see `docs/content-conventions.md`
+- Every attribute, `alt` and `aria-label` included. The exception is a field's placeholder, the one attribute a visitor sees, which `Field.astro` passes through `smartQuotes()`
+
+**A string a script shows is typed curly**, since the middleware leaves scripts alone. The setup form's two result lines in `cloud-box-setup.astro` are typed this way.
+
+Anti-patterns:
+
+- Curly quotes typed in a component's markup or frontmatter. The next line of copy is typed straight, and a string that also feeds a meta tag, as the setup page's opening paragraph does, changes there too
+- `smartQuotes()` round each string in a component, which misses copy typed in the markup
+- A step after the build, as `markdownTwins()` is, which leaves `pnpm dev` showing straight quotes
+- `smartQuotes()` in a page's script, which adds code to the page for a string that can be typed curly
+- The middleware moved to the repo root, where Vercel deploys a `middleware.ts` as Routing Middleware and runs it on page views – see "Agents asking for Markdown" in `docs/patterns/machine-readability.md`
+
+**When to use:** writing copy in a component or a script, adding an attribute a visitor sees, or changing what the middleware leaves alone.
+
 ## Don't compensate for the muted underline
 
 The dashed underline is the link signal on its own. `--dashed-decoration` in `global.css` mutes it to 45% of the current colour on purpose, because full-strength 1px dashes read as noise. `link-underline` and `title-underline` set it, so an underline drawn on a span inside a link, like a `/tags` row's name, is muted too, and prose links take it through `@apply link-underline` in `typography.css`. That rule reaches every link inside `.app-prose`, a `.not-prose` block's included, so a link there that shouldn't be underlined takes `no-underline`. Pagefind's result links can't carry a class, so their rule in `search.astro` sets it by hand. Adding weight or colour to make links stand out defeats the treatment: at `strong`'s weight an emphasised phrase and a link become indistinguishable.
