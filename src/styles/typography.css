@@ -108,9 +108,8 @@
       @apply mt-3 max-w-measure text-sm leading-normal text-foreground/75;
     }
 
-    /* Rows ruled across, with the column headings as mono labels. On a phone
-       each row is a block and each cell after the first carries its heading,
-       which rehypeTableLabels.ts sets as data-label. */
+    /* Rows ruled across, with the column headings as mono labels – see
+       "Tables" in docs/patterns/post-page.md */
     table {
       @apply my-9 w-full border-collapse text-small leading-[1.55];
 
@@ -126,37 +125,15 @@
         @apply break-all sm:break-normal;
       }
 
+      /* A phone fits two columns side by side, but not three */
       @media (width < 40rem) {
-        thead {
-          @apply sr-only;
+        &:has(:is(th, td):nth-child(3)) {
+          @apply table-stacked;
         }
+      }
 
-        tbody,
-        tr,
-        td {
-          @apply block;
-        }
-
-        tbody {
-          @apply border-t border-foreground/60;
-        }
-
-        tr {
-          @apply border-b border-border py-4;
-        }
-
-        td {
-          @apply border-0 p-0;
-        }
-
-        td + td {
-          @apply mt-3;
-        }
-
-        td + td[data-label]::before {
-          content: attr(data-label);
-          @apply mb-0.5 block label-caps text-foreground/75;
-        }
+      @media (width < 22rem) {
+        @apply table-stacked;
       }
     }
 
@@ -166,11 +143,24 @@
     }
 
     code {
+      /* The prose plugin sets 600, heavier than the sentence round it */
+      font-weight: inherit;
       @apply rounded bg-muted/75 px-1 py-0.5 wrap-break-word text-foreground before:content-none after:content-none;
     }
 
     .astro-code code {
       @apply flex-[1_0_100%] bg-inherit p-0;
+    }
+
+    /* A file to copy wraps. Commands and file trees keep scrolling sideways –
+       see "Code blocks" in docs/patterns/post-page.md */
+    pre[data-language="markdown"] code {
+      @apply wrap-anywhere whitespace-pre-wrap;
+    }
+
+    /* Set by transformerListLines. The hang is the width of "- ". */
+    pre[data-language="markdown"] .list-line {
+      @apply inline-block w-full pl-[2ch] -indent-[2ch];
     }
 
     blockquote {
