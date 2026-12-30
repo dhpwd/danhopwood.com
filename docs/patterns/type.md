@@ -48,9 +48,9 @@ Pagefind's results take their type from four flat `#pagefind-search …` rules i
 `smartQuotes()` decides which way each quote curls from the character before it, so the text is read as the lines a visitor sees:
 
 - A line runs across the elements HTML sets inline (the `INLINE` list) and breaks at any other, so an apostrophe straight after a link reads the link's last letter and closes
-- Each child of a flex or grid container starts a line, so a quote that opens one label doesn't close against the label before it. `ITEM_CONTAINERS` names the containers, and the Markdown twins read the same list
+- Each child of a flex or grid container is a line of its own, so a quote that opens one label doesn't close against the label before it. `ITEM_CONTAINERS` names the containers, and the Markdown twins read the same list
 - A script, a style, an icon or a template is no part of the line it sits in. Astro puts a component's script straight after its first use, which can be mid-sentence
-- Inline code reads as a word, whatever character it ends in
+- The line round inline code, or round a flex or grid container, reads it as a word, whatever character it ends in
 
 An apostrophe that starts a word or a year ('til, '26) opens, since the rule exempts only a decade ('90s). Type that one curly, in a component or a post's title.
 

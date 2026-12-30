@@ -31,47 +31,49 @@ export function curlPageQuotes(html: string): string {
   // span of `html` it is written in
   let text = "";
   const quotes: { index: number; start: number; end: number }[] = [];
+  // Nodes read as lines of their own, each with whether it sits in verbatim text
   const apart: [Node, boolean][] = [];
 
-  function readText(node: Extract<Node, { type: "text" }>, verbatim: boolean) {
-    if (verbatim) {
-      // Read as a word, so a quote after `foo(` in code still closes
-      text += "x";
-      return;
-    }
+  function readText(node: Extract<Node, { type: "text" }>) {
     const from = node.position!.start.offset!;
     const written = [
       ...html.slice(from, node.position!.end.offset).matchAll(QUOTE),
     ];
-    const read = [...node.value.matchAll(/['"]/g)];
+    const shown = [...node.value.matchAll(/['"]/g)];
     // They differ only where the parser repaired broken markup and the slice
     // holds a tag, whose attributes must not curl
-    if (written.length === read.length)
+    if (written.length === shown.length)
       written.forEach((quote, i) => {
         const start = from + quote.index;
         const end = start + quote[0].length;
-        quotes.push({ index: text.length + read[i].index, start, end });
+        quotes.push({ index: text.length + shown[i].index, start, end });
       });
     text += node.value;
   }
 
-  function readChildren(node: Node, verbatim: boolean) {
+  // The line round code or an item container reads it as a word, "x", so a
+  // quote straight after it closes whatever character it ends in
+  function read(node: Node, inVerbatim: boolean) {
+    if (node.type === "text") {
+      if (inVerbatim) text += "x";
+      else readText(node);
+    }
     if (node.type !== "element") return;
+    const verbatim = inVerbatim || VERBATIM.test(node.tagName);
     const items = matches(ITEM_CONTAINERS, node);
     // A template's children are held in `content`
     for (const child of (node.content ?? node).children) {
-      if (child.type === "text") readText(child, verbatim);
-      if (child.type !== "element") continue;
-      const childVerbatim = verbatim || VERBATIM.test(child.tagName);
-      if (APART.test(child.tagName)) {
-        apart.push([child, childVerbatim]);
+      const tag = child.type === "element" ? child.tagName : undefined;
+      if (items || (tag && APART.test(tag))) {
+        apart.push([child, verbatim]);
         continue;
       }
-      const edge = items || !INLINE.test(child.tagName) ? "\n" : "";
+      const edge = tag && !INLINE.test(tag) ? "\n" : "";
       text += edge;
-      readChildren(child, childVerbatim);
+      read(child, verbatim);
       text += edge;
     }
+    if (items) text += "x";
   }
 
   const body = select("body", fromHtml(html));
@@ -79,7 +81,7 @@ export function curlPageQuotes(html: string): string {
   // Grows as it is read, by what each node holds apart
   for (const [node, verbatim] of apart) {
     text += "\n";
-    readChildren(node, verbatim);
+    read(node, verbatim);
   }
 
   // Back in the source's order, which the tree's can differ from: what sits
