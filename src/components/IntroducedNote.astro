@@ -11,7 +11,7 @@ import { INTRODUCER_HANDLE } from "@/scripts/introducer-ref";
 
 <template data-introduced><slot /></template>
 <script is:inline define:vars={{ handlePattern: INTRODUCER_HANDLE.source }}>
-  const ref = new URLSearchParams(location.search).get("ref");
+  const ref = new URLSearchParams(location.search).get("ref")?.toLowerCase();
   const template = document.currentScript.previousElementSibling;
   if (
     ref &&
